@@ -10,7 +10,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
     {
         public Guid? UserId { get; private set; }
         public string Name { get; private set; } = null!;
-        public MuscleGroup MucleGroup { get; private set; }
+        public MuscleGroup MuscleGroup { get; private set; }
         public bool IsArchived { get; private set; }
         public string? Observations { get; private set; } = null;
         public bool IsGlobal => UserId == null;
@@ -21,12 +21,12 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         {
             UserId = userId;  
             Name = name;
-            MucleGroup = muscleGroup;
+            MuscleGroup = muscleGroup;
             Observations = observations;
             IsArchived = false;
         }
 
-        public void Update(string name, MuscleGroup muscleGroup, string observations)
+        public void Update(string name, MuscleGroup muscleGroup, string? observations)
         {
             if (IsGlobal)
             {
@@ -34,26 +34,23 @@ namespace ProjetoAcademiaAPI.Domain.Entities
             }
 
             Name = name;
-            MucleGroup = muscleGroup;
+            MuscleGroup = muscleGroup;
             Observations = observations;
         }
 
-        public void AlterArchived()
+        public void Archive()
         {
             if (IsGlobal)
             {
                 throw new InvalidOperationException(Messages.UpdateGlobalExerciseNotAllowed);
             }
+            
+            IsArchived = true;
+        }
 
-            if (IsArchived)
-            {
-                IsArchived = false;
-            }
-            else
-            {
-                IsArchived = true;
-            }
-
+        public void Unarchive()
+        {
+            IsArchived = false;
         }
 
     }

@@ -43,7 +43,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         }
 
         public void AddPlannedSet(int quantity, SetType setType, int targetRepsMin, 
-                                  int? targetRepsMax, int[] dropTargetReps)
+                                  int? targetRepsMax, int[]? dropTargetReps)
         {
 
             //Refazendo a ordem dos sets planejados antes de adicionar um novo set, para garantir que a ordem esteja correta.
@@ -57,7 +57,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
             //Adiciona um novo set planejado à lista de sets planejados.
             _plannedSets.Add(new PlannedSet(UserId,
                                             Id,
-                                            _plannedSets.Max(o => o.Order) + 1,
+                                            _plannedSets.Count() + 1,
                                             quantity,
                                             setType,
                                             targetRepsMin,

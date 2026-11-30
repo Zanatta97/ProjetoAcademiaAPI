@@ -35,6 +35,17 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         }
 
         /// <summary>
+        /// Atualiza os dados do treino. Os exercícios são substituídos à parte,
+        /// com <see cref="ClearExercises"/> e <see cref="AddExercise"/>.
+        /// </summary>
+        public void Update(string name, DaysOfWeek daysOfWeek, string? observations)
+        {
+            Name = name;
+            DaysOfWeek = daysOfWeek;
+            Observations = observations;
+        }
+
+        /// <summary>
         /// Adiciona um exercício ao treino, garantindo que a ordem dos exercícios existentes
         /// seja atualizada antes da adição do novo exercício.
         /// </summary>
@@ -65,19 +76,20 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         }
 
         /// <summary>
-        /// Marca o treino como arquivado ou desarquivado, alternando o estado da propriedade IsArchived.
+        /// Marca o treino como arquivado
         /// </summary>
         public void Archive()
         {
-            if (IsArchived)
-            {
-                IsArchived = false;
-            }
-            else
-            {
                 IsArchived = true;
-            }
-
         }
+
+        /// <summary>
+        /// Marca o treino como desarquivado, tornando-o ativo novamente.
+        /// </summary>
+        public void Unarchive()
+        {
+            IsArchived = false;
+        }
+
     }
 }
