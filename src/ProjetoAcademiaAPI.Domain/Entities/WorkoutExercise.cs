@@ -46,7 +46,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
                                   int? targetRepsMax, int[]? dropTargetReps)
         {
 
-            //Refazendo a ordem dos sets planejados antes de adicionar um novo set, para garantir que a ordem esteja correta.
+            //Refazendo a ordem das séries planejadas antes de adicionar uma nova série, para garantir que a ordem esteja correta.
             var orderedSets = _plannedSets.OrderBy(set => set.Order).ToArray();
 
             for (var i = 0; i < orderedSets.Length; i++)
@@ -54,7 +54,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
                 orderedSets[i].SetOrder(i + 1);
             }
 
-            //Adiciona um novo set planejado à lista de sets planejados.
+            //Adiciona uma nova série planejada à lista de séries planejadas.
             _plannedSets.Add(new PlannedSet(UserId,
                                             Id,
                                             _plannedSets.Count() + 1,

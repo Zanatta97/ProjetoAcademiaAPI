@@ -21,8 +21,6 @@ namespace ProjetoAcademiaAPI.Application.Features.Exercises.UseCases
             await unitOfWork.SaveChangesAsync(ct);
 
             return exercise.ToResponse();
-
-
         }
     }
 }

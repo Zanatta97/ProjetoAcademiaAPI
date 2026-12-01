@@ -17,12 +17,12 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
         }
 
         /// <summary>
-        /// Retorna o melhor conjunto de cada exercício, ordenado por peso e depois repetições.
+        /// Retorna a melhor série de cada exercício, escolhida por peso e depois repetições.
         /// Retorna um dicionário vazio quando não há identificadores de exercícios fornecidos.
         /// </summary>
-        /// <param name="exercisesIds">Os identificadores dos exercícios para os quais buscar os melhores conjuntos.</param>
+        /// <param name="exercisesIds">Os identificadores dos exercícios para os quais buscar as melhores séries.</param>
         /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
-        /// <returns>Apenas os melhores conjuntos para cada exercício dos sets de tipo Working ou Drop.</returns>
+        /// <returns>Apenas as melhores séries de cada exercício, entre as séries do tipo Working ou Drop.</returns>
         public async Task<IReadOnlyDictionary<long, ExerciseBest>> GetBestSetsAsync(IEnumerable<long> exercisesIds, CancellationToken ct)
         {
             var ids = exercisesIds.Distinct().ToList();

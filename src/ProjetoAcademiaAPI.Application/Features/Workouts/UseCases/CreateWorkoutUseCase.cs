@@ -33,7 +33,7 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.UseCases
                 throw new NotFoundException("Um ou mais exercícios informados não existem.");
             }
 
-            //Cria o treino e adiciona os exercícios e sets planejados.
+            //Cria o treino e adiciona os exercícios e séries planejadas.
             var workout = new Workout(currentUser.UserId, request.Name, request.DaysOfWeek, request.Observations);
 
             foreach (var item in request.Exercises)

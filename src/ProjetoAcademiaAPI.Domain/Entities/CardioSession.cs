@@ -11,5 +11,14 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         public DateTimeOffset StartTime { get; internal set; }
         public DateTimeOffset EndTime { get; internal set; }
 
+        private CardioSession() { }
+
+        public CardioSession(Guid userId, DateTimeOffset startTime, DateTimeOffset endTime)
+        {
+            UserId = userId;
+            StartTime = startTime;
+            EndTime = endTime;
+        }
+
     }
 }

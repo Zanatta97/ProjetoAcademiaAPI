@@ -2,9 +2,7 @@
 using ProjetoAcademiaAPI.Application.Features.Exercises.Responses;
 using ProjetoAcademiaAPI.Application.Interfaces.Repositories;
 using ProjetoAcademiaAPI.Domain.Common;
-using ProjetoAcademiaAPI.Domain.Exceptions
-
-
+using ProjetoAcademiaAPI.Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Text;

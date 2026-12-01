@@ -20,6 +20,7 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string WeightMustBeGreaterThanZero = "O peso informado deve ser maior que 0.";
         public const string WeightEntryNotFound = "Registro de Peso não encontrado.";
         public const string ExerciseNotFount = "Exercício não encontrado.";
+        public const string WorkoutSessionNotFount = "Sessão de treino não encontrada.";
         #endregion
 
         #region FeaturesValidations
@@ -41,7 +42,7 @@ namespace ProjetoAcademiaAPI.Domain.Common
         #endregion
 
         #region PlannedSet
-        public const string ValidationPlannedSetsQuantityZero = "A quantidade de repetições deve ser maior que 0.";
+        public const string ValidationPlannedSetsQuantityZero = "A quantidade de séries deve ser maior que 0.";
         public const string ValidationPlannedSetsRepsTargetMinZero = "O alvo de repetições mínimas deve ser maior que 0.";
         public const string ValidationPlannedSetsRepsTargetMaxRange = "O número de repetições máximas deve ser maior que o de repetições mínimas.";
         public const string ValidationPlannedSetsDropRepsEmpty = "Um drop-set precisa de ao menos 2 drops.";
@@ -68,8 +69,36 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string ValidationExerciseMuscleGroupInvalid = "O Grupo Muscular selecionado é inválido.";
         #endregion
 
-        //FeaturesValidations
+        #region WorkoutSession
+        public const string ValidationWorkoutSessionClientIdEmpty = "O identificador da sessão gerado pelo app é obrigatório.";
+        public const string ValidationWorkoutSessionWorkoutIdEmpty = "Informe o treino da sessão.";
+        public const string ValidationWorkoutSessionStartedAtEmpty = "A data de início do treino é obrigatória.";
+        public const string ValidationWorkoutSessionStartedAtFuture = "A data de início do treino não pode ser no futuro.";
+        public const string ValidationWorkoutSessionFinishedAtEmpty = "A data de término do treino é obrigatória.";
+        public const string ValidationWorkoutSessionFinishedAtBeforeStartedAt = "A data de término do treino não pode ser anterior à data de início.";
+        public const string ValidationWorkoutSessionFinishedAtFuture = "A data de término do treino não pode ser no futuro.";
+        public const string ValidationWorkoutSessionSetsEmpty = "Adicione ao menos 1 série à sessão de treino.";
         #endregion
+
+        #region SessionSet
+        public const string ValidationSessionSetExerciseIdEmpty = "Informe o exercício da série.";
+        public const string ValidationSessionSetPlannedSetIdInvalid = "A série planejada informada é inválida.";
+        public const string ValidationSessionSetOrderZero = "A ordem da série deve ser maior que 0.";
+        public const string ValidationSessionSetWeightNegative = "O peso da série não pode ser negativo.";
+        public const string ValidationSessionSetRepsZero = "O número de repetições deve ser maior que 0.";
+        public const string ValidationSessionSetCompletedAtEmpty = "A data de conclusão da série é obrigatória.";
+        public const string ValidationSessionSetCompletedAtOutsideSession = "A série precisa ter sido concluída entre o início e o término do treino.";
+        #endregion
+
+        #region CardioSession
+        public const string ValidationCardioSessionStartedAtEmpty = "A data de início da sessão de cardio é obrigatória.";
+        public const string ValidationCardioSessionStartedAtFuture = "A data de início da sessão de cardio não pode ser no futuro.";
+        public const string ValidationCardioSessionFinishedAtEmpty = "A data de término da sessão de cardio é obrigatória.";
+        public const string ValidationCardioSessionFinishedAtBeforeStartedAt = "A data de término da sessão de cardio não pode ser anterior à data de início.";
+        public const string ValidationCardioSessionFinishedAtFuture = "A data de término da sessão de cardio não pode ser no futuro.";
+        #endregion
+
+        #endregion FeaturesValidations
 
     }
 }

@@ -15,11 +15,4 @@
     <ProjectReference Include="..\ProjetoAcademiaAPI.Domain\ProjetoAcademiaAPI.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Features\ApiLog\" />
-    <Folder Include="Features\CardioSessions\" />
-    <Folder Include="Features\Dashboard\" />
-    <Folder Include="Features\WorkoutSessions\" />
-  </ItemGroup>
-
 </Project>

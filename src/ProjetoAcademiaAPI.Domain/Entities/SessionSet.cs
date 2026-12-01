@@ -11,7 +11,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         public Guid UserId { get; private set; }
         public long WorkoutSessionId { get; private set; }
         public long ExerciseId { get; private set; }
-        public long PlannedSetId { get; private set; }
+        public long? PlannedSetId { get; private set; }
         public int Order { get; private set; }
         public SetType SetType { get; private set; } 
         public decimal WeightKg { get; private set; }
@@ -22,7 +22,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         private SessionSet() { }
 
         internal SessionSet(Guid userId, long workoutSessionId, long exerciseId,
-                            long plannedSetId, int order, SetType setType, decimal weightKg, 
+                            long? plannedSetId, int order, SetType setType, decimal weightKg, 
                             int reps, DateTimeOffset completedAt)
         {
             UserId = userId;

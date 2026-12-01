@@ -14,7 +14,7 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.Responses
     /// <c>public { get; init; }</c> e o construtor: o System.Text.Json só serializa propriedades
     /// públicas, e o <c>ToResponse()</c> monta o response pelo construtor.
     /// </remarks>
-    /// <param name="Id">Identificador do exercício.</param>
+    /// <param name="Id">Identificador da série planejada.</param>
     /// <param name="Order">Posição da série no exercício.</param>
     /// <param name="Quantity">Quantidade de séries deste tipo.</param>
     /// <param name="SetType">Tipo da série.</param>
