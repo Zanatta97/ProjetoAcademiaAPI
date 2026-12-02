@@ -1,4 +1,5 @@
-﻿using ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Mappings;
+﻿using ProjetoAcademiaAPI.Application.Common;
+using ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Mappings;
 using ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Responses;
 using ProjetoAcademiaAPI.Application.Interfaces.Repositories;
 using System;
@@ -9,10 +10,10 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.UseCases
 {
     public sealed class ListWorkoutSessionUseCase(IWorkoutSessionRepository repository)
     {
-        public async Task<IEnumerable<WorkoutSessionResponse>> ExecuteAsync(CancellationToken ct)
+        public async Task<PagedResponse<WorkoutSessionResponse>> ExecuteAsync(PaginationParameters paging, CancellationToken ct)
         {
-            var workoutSessions = await repository.GetAllAsync(ct);
-            return workoutSessions.Select(ws => ws.ToResponse());
+            var page = await repository.ListAsync(paging, ct);
+            return page.Map(ws => ws.ToResponse());
         }
     }
 }

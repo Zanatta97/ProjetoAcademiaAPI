@@ -1,4 +1,5 @@
-﻿using ProjetoAcademiaAPI.Application.Features.CardioSessions.Mappings;
+﻿using ProjetoAcademiaAPI.Application.Common;
+using ProjetoAcademiaAPI.Application.Features.CardioSessions.Mappings;
 using ProjetoAcademiaAPI.Application.Features.CardioSessions.Reponses;
 using ProjetoAcademiaAPI.Application.Interfaces.Repositories;
 using System;
@@ -9,10 +10,10 @@ namespace ProjetoAcademiaAPI.Application.Features.CardioSessions.UseCases
 {
     public sealed class ListCardioSessionUseCase(ICardioSessionRepository repository)
     {
-        public async Task<IEnumerable<CardioSessionResponse>> ExecuteAsync(CancellationToken ct)
+        public async Task<PagedResponse<CardioSessionResponse>> ExecuteAsync(PaginationParameters paging, CancellationToken ct)
         {
-            var cardioSessions = await repository.GetAllAsync(ct);
-            return cardioSessions.Select(cs => cs.ToResponse());
+            var page = await repository.ListAsync(paging, ct);
+            return page.Map(cs => cs.ToResponse());
         }
     }
 }

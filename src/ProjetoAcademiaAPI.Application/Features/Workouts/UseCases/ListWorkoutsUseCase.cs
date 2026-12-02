@@ -9,10 +9,13 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.UseCases
 {
     public sealed class ListWorkoutsUseCase(IWorkoutRepository workouts)
     {
-        public async Task<IEnumerable<WorkoutResponse>> ExecuteAsync(CancellationToken ct)
+        public async Task<IEnumerable<WorkoutSummaryResponse>> ExecuteAsync(bool includeArchived, CancellationToken ct)
         {
-            var existingWorkouts = await workouts.ListActiveAsync(ct);
-            return existingWorkouts.Select(w => w.ToResponse());
+            var existingWorkouts = includeArchived
+                ? await workouts.ListIncludingArchivedAsync(ct)
+                : await workouts.ListAsync(ct);
+
+            return existingWorkouts.Select(w => w.ToSummaryResponse());
         }
     }
 }

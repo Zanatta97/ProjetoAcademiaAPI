@@ -11,6 +11,7 @@ using System.Reflection;
 using Microsoft.Data.SqlClient;
 using ProjetoAcademiaAPI.Domain.Exceptions;
 using ProjetoAcademiaAPI.Infra.Context.Errors;
+using ProjetoAcademiaAPI.Domain.Enums;
 
 namespace ProjetoAcademiaAPI.Infra.Context
 {
@@ -28,7 +29,14 @@ namespace ProjetoAcademiaAPI.Infra.Context
         private Guid CurrentUserId => _currentUser.UserId; // Obtém o ID do usuário atual a partir da instância de ICurrentUser
 
         //Define as entidades que serão mapeadas para o banco de dados, incluindo a tabela de logs da API.
-        public DbSet<ApiLog> ApiLogs { get; set; }
+        public DbSet<ApiLog> ApiLogs => Set<ApiLog>();
+        public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
+        public DbSet<Exercise> Exercises => Set<Exercise>();
+        public DbSet<Workout> Workouts => Set<Workout>();
+        public DbSet<WorkoutSession> WorkoutSessions => Set<WorkoutSession>();
+        public DbSet<CardioSession> CardioSessions => Set<CardioSession>();
+        public DbSet<WeightEntry> WeightEntries => Set<WeightEntry>();
+
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -92,6 +100,23 @@ namespace ProjetoAcademiaAPI.Infra.Context
             // ApiLog: sem filtro. O acesso é barrado pela policy AdminOnly.
         }
 
+        protected override void ConfigureConventions(ModelConfigurationBuilder builder)
+        {
+
+            // Configurações de convenções para propriedades do tipo decimal,
+            // definindo a precisão e escala padrão para todas as propriedades decimais no modelo.
+            builder.Properties<decimal>().HavePrecision(6, 2);
+
+            // Configurações de convenções para propriedades do tipo string,
+            // definindo o comprimento máximo padrão para todas as propriedades de string no modelo.
+            builder.Properties<string>().HaveMaxLength(200);
+
+            //Enums são armazenados como strings no banco de dados,
+            //garantindo que os valores dos enums sejam salvos como texto legível em vez de números inteiros.
+            builder.Properties<SetType>().HaveConversion<string>().HaveMaxLength(20);
+            builder.Properties<MuscleGroup>().HaveConversion<string>().HaveMaxLength(30);
+            builder.Properties<DaysOfWeek>().HaveConversion<string>().HaveMaxLength(100);
+        }
 
         // A Application não enxerga EF Core, então a violação de índice único sai daqui como uma
         // exceção de domínio. Sendo assim foi criado um validador de exceções de banco de dados, que é injetado no contexto e usado para classificar as exceções.

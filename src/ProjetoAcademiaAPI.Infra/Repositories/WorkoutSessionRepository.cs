@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using ProjetoAcademiaAPI.Application.Common;
 using ProjetoAcademiaAPI.Application.Features.PersonalRecords;
 using ProjetoAcademiaAPI.Application.Interfaces.Repositories;
 using ProjetoAcademiaAPI.Domain.Entities;
@@ -14,6 +15,44 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
     {
         public WorkoutSessionRepository(AppDbContext context) : base(context)
         {
+        }
+
+        /// <summary>
+        /// Retorna uma consulta IQueryable de sessões de treino com suas séries incluídas.
+        /// A ordem das séries fica no mapping (WorkoutSessionMappings ordena por Order).
+        /// </summary>
+        /// <returns>Uma consulta IQueryable de sessões de treino com suas séries incluídas.</returns>
+        private IQueryable<WorkoutSession> WithSets()
+        {
+            return _context.Set<WorkoutSession>()
+                .Include(s => s.Sets);
+        }
+
+        /// <summary>
+        /// Retorna a sessão de treino com o identificador especificado,
+        /// incluindo suas séries. Se não for encontrada, retorna <see langword="null"/>.
+        /// </summary>
+        /// <param name="id">O ID da sessão de treino a ser recuperada.</param>
+        /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
+        /// <returns>A sessão de treino com o identificador especificados</returns>
+        public override async Task<WorkoutSession?> GetByIdAsync(long id, CancellationToken ct)
+        {
+            return await WithSets()
+                .FirstOrDefaultAsync(s => s.Id == id, ct);
+        }
+
+        /// <summary>
+        /// Retorna a sessão de treino com o identificador especificado,
+        /// incluindo suas séries, sem rastreamento de alterações.
+        /// </summary>
+        /// <param name="id">O ID da sessão de treino a ser recuperada.</param>
+        /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
+        /// <returns>A sessão de treino com o identificador especificado,
+        /// ou <c>null</c> se nenhuma sessão correspondente for encontrada.</returns>
+        public override async Task<WorkoutSession?> GetByIdReadOnlyAsync(long id, CancellationToken ct)
+        {
+            return await WithSets().AsNoTracking()
+                .FirstOrDefaultAsync(s => s.Id == id, ct);
         }
 
         /// <summary>
@@ -55,9 +94,52 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
         /// <returns></returns>
         public async Task<WorkoutSession?> GetByClientIdAsync(Guid clientId, CancellationToken ct)
         {
-            return await _context.Set<WorkoutSession>().AsNoTracking()
-                .Include(s => s.Sets.OrderBy(set => set.Order))
+            return await WithSets().AsNoTracking()
                 .FirstOrDefaultAsync(s => s.ClientId == clientId, ct);
+        }
+
+        /// <summary>
+        /// Lista paginada das sessões de treino com as séries, da mais recente para a mais antiga
+        /// (início, desempatado pelo Id). As séries são incluídas porque a response as devolve.
+        /// </summary>
+        /// <param name="paging">Página e tamanho da página.</param>
+        /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
+        /// <returns>A página solicitada, sem rastreamento.</returns>
+        public async Task<PagedResponse<WorkoutSession>> ListAsync(PaginationParameters paging, CancellationToken ct)
+        {
+            return await WithSets()
+                .AsNoTracking()
+                .OrderByDescending(s => s.StartedAt)
+                .ThenByDescending(s => s.Id)
+                .ToPagedResponseAsync(paging, ct);
+        }
+
+        /// <summary>
+        /// Retorna as sessões de treino que começaram entre as datas e horas especificadas, incluindo suas séries. 
+        /// As séries são incluídas porque a response as devolve.
+        /// </summary>
+        /// <param name="start">A data e hora de início do período.</param>
+        /// <param name="end">A data e hora de fim do período.</param>
+        /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
+        public async Task<IEnumerable<WorkoutSession>> GetByPeriodAsync(DateTimeOffset start, DateTimeOffset end, CancellationToken ct)
+        {
+            return await WithSets()
+                .AsNoTracking()
+                .Where(s => s.StartedAt >= start && s.StartedAt < end)
+                .ToListAsync(ct);
+        }
+
+        /// <summary>
+        /// Calcula o volume total das sessões de treino iniciadas dentro do período especificado.
+        /// </summary>
+        /// <param name="start">O início do período, inclusive.</param>
+        /// <param name="end">O fim do período.</param>
+        /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
+        public async Task<decimal> SumVolumeByPeriodAsync(DateTimeOffset start, DateTimeOffset end, CancellationToken ct)
+        {
+            return await _context.Set<WorkoutSession>()
+                .Where(s => s.StartedAt >= start && s.StartedAt < end)
+                .SumAsync(s => s.TotalVolumeKg, ct);
         }
     }
 }

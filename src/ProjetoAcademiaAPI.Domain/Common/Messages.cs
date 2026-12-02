@@ -55,6 +55,7 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string ValidationUserProfileHeightReage = "A altura deve ser um valor cm(centímetros) entre 50 e 300.";
         public const string ValidationUserProfileTimeZoneInvalid = "Fuso horário informado inválido.";
         public const string UserProfileAlreadyExists = "Já existe um perfil para o usuário com o Id informado.";
+        public const string UserProfileNotFound = "Perfil do usuário não encontrado.";
         #endregion
 
         #region WeightEntry
@@ -67,6 +68,8 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string ValidationExerciseNameEmpty = "O nome do Exercício não pode ser vazio.";
         public const string ValidationExerciseNameLenght = "No nome do Exercício deve ter no máximo 100 caracteres.";
         public const string ValidationExerciseMuscleGroupInvalid = "O Grupo Muscular selecionado é inválido.";
+        // {MaxLength} é substituído pelo FluentValidation com o limite da regra MaximumLength.
+        public const string ValidationExerciseSearchTooLong = "A busca deve ter no máximo {MaxLength} caracteres.";
         #endregion
 
         #region WorkoutSession
@@ -91,11 +94,28 @@ namespace ProjetoAcademiaAPI.Domain.Common
         #endregion
 
         #region CardioSession
+        public const string ValidationCardioSessionClientIdEmpty = "O identificador da sessão gerado pelo app é obrigatório.";
         public const string ValidationCardioSessionStartedAtEmpty = "A data de início da sessão de cardio é obrigatória.";
         public const string ValidationCardioSessionStartedAtFuture = "A data de início da sessão de cardio não pode ser no futuro.";
         public const string ValidationCardioSessionFinishedAtEmpty = "A data de término da sessão de cardio é obrigatória.";
         public const string ValidationCardioSessionFinishedAtBeforeStartedAt = "A data de término da sessão de cardio não pode ser anterior à data de início.";
         public const string ValidationCardioSessionFinishedAtFuture = "A data de término da sessão de cardio não pode ser no futuro.";
+        #endregion
+
+        #region Dashboard
+        public const string ValidationDashboardStartDateEmpty = "A data de início do dashboard é obrigatória.";
+        public const string ValidationDashboardStartDateNotMonday = "A data de início do dashboard deve ser uma segunda-feira.";
+        public const string ValidationDashboardEndDateEmpty = "A data de término do dashboard é obrigatória.";
+        public const string ValidationDashboardEndDateBeforeStartDate = "A data de término do dashboard não pode ser anterior à data de início.";
+        public const string ValidationDashboardEndDateNotSunday = "A data de término do dashboard deve ser um domingo.";
+        #endregion
+
+        #region ApiLog
+        public const string ApiLogNotFound = "Log de requisição não encontrado.";
+        public const string ValidationApiLogToNotAfterFrom = "A data final do período deve ser posterior à data inicial.";
+        public const string ValidationApiLogStatusCodeInvalid = "O código de status deve estar entre 100 e 599.";
+        // {MaxLength} é substituído pelo FluentValidation com o limite da regra MaximumLength.
+        public const string ValidationApiLogPathTooLong = "O caminho deve ter no máximo {MaxLength} caracteres.";
         #endregion
 
         #endregion FeaturesValidations

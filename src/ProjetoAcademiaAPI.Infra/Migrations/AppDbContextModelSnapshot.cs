@@ -31,6 +31,7 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("concurrency_stamp");
 
@@ -81,10 +82,12 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ClaimType")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("claim_type");
 
                     b.Property<string>("ClaimValue")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("claim_value");
 
@@ -114,6 +117,7 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("concurrency_stamp");
 
@@ -145,10 +149,12 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
                         .HasColumnName("normalized_user_name");
 
                     b.Property<string>("PasswordHash")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("password_hash");
 
                     b.Property<string>("PhoneNumber")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("phone_number");
 
@@ -157,6 +163,7 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
                         .HasColumnName("phone_number_confirmed");
 
                     b.Property<string>("SecurityStamp")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("security_stamp");
 
@@ -193,10 +200,12 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ClaimType")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("claim_type");
 
                     b.Property<string>("ClaimValue")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("claim_value");
 
@@ -216,14 +225,17 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
                 {
                     b.Property<string>("LoginProvider")
+                        .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)")
                         .HasColumnName("login_provider");
 
                     b.Property<string>("ProviderKey")
+                        .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)")
                         .HasColumnName("provider_key");
 
                     b.Property<string>("ProviderDisplayName")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("provider_display_name");
 
@@ -266,14 +278,17 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
                         .HasColumnName("user_id");
 
                     b.Property<string>("LoginProvider")
+                        .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)")
                         .HasColumnName("login_provider");
 
                     b.Property<string>("Name")
+                        .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)")
                         .HasColumnName("name");
 
                     b.Property<string>("Value")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("value");
 
@@ -297,6 +312,7 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
                         .HasColumnName("elapsed_ms");
 
                     b.Property<string>("ExceptionMessage")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("exception_message");
 
@@ -306,31 +322,38 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
 
                     b.Property<string>("Method")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(128)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(128)")
                         .HasColumnName("method");
 
-                    b.Property<DateTimeOffset>("OcurredAt")
+                    b.Property<DateTimeOffset>("OccurredAt")
                         .HasColumnType("datetimeoffset")
-                        .HasColumnName("ocurred_at");
+                        .HasColumnName("occurred_at");
 
                     b.Property<string>("Path")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)")
                         .HasColumnName("path");
 
                     b.Property<string>("QueryString")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)")
                         .HasColumnName("query_string");
 
                     b.Property<string>("RequestBody")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("request_body");
 
                     b.Property<string>("ResponseBody")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("response_body");
 
                     b.Property<string>("StackTrace")
+                        .HasMaxLength(-1)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("stack_trace");
 
@@ -340,17 +363,450 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
 
                     b.Property<string>("TraceId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(1024)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(1024)")
                         .HasColumnName("trace_id");
 
                     b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(36)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(36)")
                         .HasColumnName("user_id");
 
                     b.HasKey("Id")
                         .HasName("pk_api_logs");
 
+                    b.HasIndex("OccurredAt")
+                        .HasDatabaseName("ix_api_logs_occurred_at");
+
                     b.ToTable("api_logs", (string)null);
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.CardioSession", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("client_id");
+
+                    b.Property<int>("DurationSeconds")
+                        .HasColumnType("int")
+                        .HasColumnName("duration_seconds");
+
+                    b.Property<DateTimeOffset>("FinishedAt")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnName("finished_at");
+
+                    b.Property<DateTimeOffset>("StartedAt")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnName("started_at");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_cardio_sessions");
+
+                    b.HasIndex("UserId", "ClientId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_cardio_sessions_user_id_client_id");
+
+                    b.HasIndex("UserId", "StartedAt")
+                        .HasDatabaseName("ix_cardio_sessions_user_id_started_at");
+
+                    b.ToTable("cardio_sessions", (string)null);
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.Exercise", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_archived");
+
+                    b.Property<string>("MuscleGroup")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
+                        .HasColumnName("muscle_group");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name")
+                        .UseCollation("Latin1_General_CI_AI");
+
+                    b.Property<string>("Observations")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("observations");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_exercises");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_exercises_user_id");
+
+                    b.ToTable("exercises", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            IsArchived = false,
+                            MuscleGroup = "Chest",
+                            Name = "Supino Reto"
+                        });
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.PlannedSet", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.PrimitiveCollection<string>("DropTargetReps")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("drop_target_reps");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int")
+                        .HasColumnName("order");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int")
+                        .HasColumnName("quantity");
+
+                    b.Property<string>("SetType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("set_type");
+
+                    b.Property<int?>("TargetRepsMax")
+                        .HasColumnType("int")
+                        .HasColumnName("target_reps_max");
+
+                    b.Property<int?>("TargetRepsMin")
+                        .HasColumnType("int")
+                        .HasColumnName("target_reps_min");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<long>("WorkoutExerciseId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("workout_exercise_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_planned_set");
+
+                    b.HasIndex("WorkoutExerciseId")
+                        .HasDatabaseName("ix_planned_set_workout_exercise_id");
+
+                    b.ToTable("planned_set", (string)null);
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.SessionSet", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTimeOffset>("CompletedAt")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnName("completed_at");
+
+                    b.Property<long>("ExerciseId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("exercise_id");
+
+                    b.Property<bool>("IsPersonalRecord")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_personal_record");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int")
+                        .HasColumnName("order");
+
+                    b.Property<long?>("PlannedSetId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("planned_set_id");
+
+                    b.Property<int>("Reps")
+                        .HasColumnType("int")
+                        .HasColumnName("reps");
+
+                    b.Property<string>("SetType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("set_type");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<decimal>("WeightKg")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal(6,2)")
+                        .HasColumnName("weight_kg");
+
+                    b.Property<long>("WorkoutSessionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("workout_session_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_session_set");
+
+                    b.HasIndex("ExerciseId")
+                        .HasDatabaseName("ix_session_set_exercise_id");
+
+                    b.HasIndex("WorkoutSessionId")
+                        .HasDatabaseName("ix_session_set_workout_session_id");
+
+                    b.HasIndex("UserId", "ExerciseId")
+                        .HasDatabaseName("ix_session_set_user_id_exercise_id");
+
+                    b.ToTable("session_set", (string)null);
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.UserProfile", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<int>("DefaultRestTimeSeconds")
+                        .HasColumnType("int")
+                        .HasColumnName("default_rest_time_seconds");
+
+                    b.Property<int?>("HeightCm")
+                        .HasColumnType("int")
+                        .HasColumnName("height_cm");
+
+                    b.Property<string>("TimeZone")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)")
+                        .HasColumnName("time_zone");
+
+                    b.Property<int>("WeeklyCardioGoalMinutes")
+                        .HasColumnType("int")
+                        .HasColumnName("weekly_cardio_goal_minutes");
+
+                    b.HasKey("UserId")
+                        .HasName("pk_user_profiles");
+
+                    b.ToTable("user_profiles", (string)null);
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.WeightEntry", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateOnly>("EntryDate")
+                        .HasColumnType("date")
+                        .HasColumnName("entry_date");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<decimal>("Weight")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal(6,2)")
+                        .HasColumnName("weight");
+
+                    b.HasKey("Id")
+                        .HasName("pk_weight_entries");
+
+                    b.HasIndex("UserId", "EntryDate")
+                        .IsUnique()
+                        .HasDatabaseName("ix_weight_entries_user_id_entry_date");
+
+                    b.ToTable("weight_entries", (string)null);
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.Workout", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("DaysOfWeek")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("days_of_week");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_archived");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Observations")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("observations");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_workouts");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_workouts_user_id");
+
+                    b.ToTable("workouts", (string)null);
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.WorkoutExercise", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ExerciseId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("exercise_id");
+
+                    b.Property<string>("Observations")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("observations");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int")
+                        .HasColumnName("order");
+
+                    b.Property<int?>("RestSeconds")
+                        .HasColumnType("int")
+                        .HasColumnName("rest_seconds");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<long>("WorkoutId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("workout_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_workout_exercise");
+
+                    b.HasIndex("ExerciseId")
+                        .HasDatabaseName("ix_workout_exercise_exercise_id");
+
+                    b.HasIndex("WorkoutId")
+                        .HasDatabaseName("ix_workout_exercise_workout_id");
+
+                    b.ToTable("workout_exercise", (string)null);
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.WorkoutSession", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("client_id");
+
+                    b.Property<int>("DurationSeconds")
+                        .HasColumnType("int")
+                        .HasColumnName("duration_seconds");
+
+                    b.Property<DateTimeOffset>("FinishedAt")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnName("finished_at");
+
+                    b.Property<string>("Observations")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("observations");
+
+                    b.Property<DateTimeOffset>("StartedAt")
+                        .HasColumnType("datetimeoffset")
+                        .HasColumnName("started_at");
+
+                    b.Property<decimal>("TotalVolumeKg")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("total_volume_kg");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<long>("WorkoutId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("workout_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_workout_sessions");
+
+                    b.HasIndex("WorkoutId")
+                        .HasDatabaseName("ix_workout_sessions_workout_id");
+
+                    b.HasIndex("UserId", "ClientId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_workout_sessions_user_id_client_id");
+
+                    b.HasIndex("UserId", "StartedAt")
+                        .HasDatabaseName("ix_workout_sessions_user_id_started_at");
+
+                    b.ToTable("workout_sessions", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -408,6 +864,133 @@ namespace ProjetoAcademiaAPI.Infra.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_asp_net_user_tokens_asp_net_users_user_id");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.CardioSession", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<System.Guid>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_cardio_sessions_asp_net_users_user_id");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.Exercise", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<System.Guid>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_exercises_asp_net_users_user_id");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.PlannedSet", b =>
+                {
+                    b.HasOne("ProjetoAcademiaAPI.Domain.Entities.WorkoutExercise", null)
+                        .WithMany("PlannedSets")
+                        .HasForeignKey("WorkoutExerciseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_planned_set_workout_exercise_workout_exercise_id");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.SessionSet", b =>
+                {
+                    b.HasOne("ProjetoAcademiaAPI.Domain.Entities.Exercise", null)
+                        .WithMany()
+                        .HasForeignKey("ExerciseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_session_set_exercises_exercise_id");
+
+                    b.HasOne("ProjetoAcademiaAPI.Domain.Entities.WorkoutSession", null)
+                        .WithMany("Sets")
+                        .HasForeignKey("WorkoutSessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_session_set_workout_sessions_workout_session_id");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.UserProfile", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<System.Guid>", null)
+                        .WithOne()
+                        .HasForeignKey("ProjetoAcademiaAPI.Domain.Entities.UserProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_profiles_asp_net_users_user_id");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.WeightEntry", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<System.Guid>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_weight_entries_asp_net_users_user_id");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.Workout", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<System.Guid>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_workouts_asp_net_users_user_id");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.WorkoutExercise", b =>
+                {
+                    b.HasOne("ProjetoAcademiaAPI.Domain.Entities.Exercise", "Exercise")
+                        .WithMany()
+                        .HasForeignKey("ExerciseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_workout_exercise_exercises_exercise_id");
+
+                    b.HasOne("ProjetoAcademiaAPI.Domain.Entities.Workout", null)
+                        .WithMany("Exercises")
+                        .HasForeignKey("WorkoutId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_workout_exercise_workouts_workout_id");
+
+                    b.Navigation("Exercise");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.WorkoutSession", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<System.Guid>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_workout_sessions_asp_net_users_user_id");
+
+                    b.HasOne("ProjetoAcademiaAPI.Domain.Entities.Workout", null)
+                        .WithMany()
+                        .HasForeignKey("WorkoutId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_workout_sessions_workouts_workout_id");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.Workout", b =>
+                {
+                    b.Navigation("Exercises");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.WorkoutExercise", b =>
+                {
+                    b.Navigation("PlannedSets");
+                });
+
+            modelBuilder.Entity("ProjetoAcademiaAPI.Domain.Entities.WorkoutSession", b =>
+                {
+                    b.Navigation("Sets");
                 });
 #pragma warning restore 612, 618
         }

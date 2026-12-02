@@ -15,7 +15,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         public const int MaxUrlLength = 2048;
 
         public string TraceId { get; private set; } = null!;
-        public DateTimeOffset OcurredAt { get; private set; }
+        public DateTimeOffset OccurredAt { get; private set; }
         public string Method { get; private set; } = null!;
         public string Path { get; private set; } = null!;
         public string? QueryString { get; private set; }
@@ -38,7 +38,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
             return new ApiLog
             {
                 TraceId = Truncate(traceId, MaxTraceIdLength),
-                OcurredAt = ocurredAt,
+                OccurredAt = ocurredAt,
                 Method = Truncate(method, MaxMethodLength),
                 Path = Truncate(path, MaxUrlLength),
                 QueryString = queryString,

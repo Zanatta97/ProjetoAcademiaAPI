@@ -14,15 +14,6 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
     public interface IRepository<T> where T: EntityBase
     {
         /// <summary>
-        /// Retorna todos os registros da entidade, sem filtro e sem rastreamento
-        /// </summary>
-        public Task<IEnumerable<T>> GetAllAsync(CancellationToken ct);
-
-
-        //TODO: Implementar paginação
-        //public Task<PagedResponse<T>> GetPagedAsync(PaginationParameters paging, CancellationToken ct);
-
-        /// <summary>
         /// Primeiro registro com o id informado, rastreado pelo EF (use para alterar ou excluir).
         /// </summary>
         /// <param name="id">ID do registro a ser buscado</param>

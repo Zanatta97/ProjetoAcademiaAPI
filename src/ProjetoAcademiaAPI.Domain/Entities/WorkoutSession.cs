@@ -65,7 +65,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         public SessionSet AddSet(long exerciseId, long? plannedSetId, SetType setType,
                                  decimal weightKg, int reps, DateTimeOffset completedAt)
         {
-            var set = new SessionSet(UserId, Id, exerciseId, plannedSetId ?? 0, _sets.Count + 1, setType, weightKg, reps, completedAt);
+            var set = new SessionSet(UserId, Id, exerciseId, plannedSetId, _sets.Count + 1, setType, weightKg, reps, completedAt);
 
             _sets.Add(set);
 

@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
-using ProjetoAcademiaAPI.Application.Features.ApiLog.UseCases;
+using ProjetoAcademiaAPI.Application.Features.ApiLogs.UseCases;
 using ProjetoAcademiaAPI.Application.Features.CardioSessions.UseCases;
 using ProjetoAcademiaAPI.Application.Features.Dashboard.UseCases;
 using ProjetoAcademiaAPI.Application.Features.Exercises.UseCases;

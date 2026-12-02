@@ -14,7 +14,6 @@ namespace ProjetoAcademiaAPI.Application.Features.Exercises.UseCases
 {
     public sealed class UpdateExerciseUseCase(IExerciseRepository repository,
         IUnitOfWork unitOfWork,
-        ICurrentUser currentUser,
         IValidator<UpdateExerciseRequest> validator)
     {
         public async Task<ExerciseResponse> ExecuteAsync(long id, UpdateExerciseRequest request, CancellationToken ct)

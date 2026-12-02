@@ -18,16 +18,6 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
         }
 
         /// <summary>
-        /// Retorna todos os registros da entidade T do banco de dados de forma assíncrona.
-        /// Sem Tracking para melhorar o desempenho em consultas somente leitura.
-        /// </summary>
-        /// <returns>IEnumerable<typeparamref name="T"/></returns>
-        public virtual async Task<IEnumerable<UserProfile>> GetAllAsync(CancellationToken ct)
-        {
-            return await _context.Set<UserProfile>().AsNoTracking().ToListAsync(ct);
-        }
-
-        /// <summary>
         /// Retorna um registro da entidade T do banco de dados que corresponde ao predicado fornecido de forma assíncrona.
         /// </summary>
         /// <param name="userId"></param>

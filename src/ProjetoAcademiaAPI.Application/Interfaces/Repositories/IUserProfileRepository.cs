@@ -9,14 +9,6 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
     public interface IUserProfileRepository
     {
         /// <summary>
-        /// Retorna todos os registros da entidade, sem filtro e sem rastreamento
-        /// </summary>
-        public Task<IEnumerable<UserProfile>> GetAllAsync(CancellationToken ct);
-
-        //TODO: Implementar paginação
-        //public Task<PagedResponse<T>> GetPagedAsync(PaginationParameters paging, CancellationToken ct);
-
-        /// <summary>
         /// Primeiro registro que atende ao predicado, rastreado pelo EF (use para alterar ou excluir).
         /// </summary>
         /// <param name="userId">ID do usuário a ser buscado</param>

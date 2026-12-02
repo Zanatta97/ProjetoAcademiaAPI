@@ -4,6 +4,8 @@ using ProjetoAcademiaAPI.Application.Features.UserProfiles.Requests;
 using ProjetoAcademiaAPI.Application.Features.UserProfiles.Responses;
 using ProjetoAcademiaAPI.Application.Interfaces;
 using ProjetoAcademiaAPI.Application.Interfaces.Repositories;
+using ProjetoAcademiaAPI.Domain.Common;
+using ProjetoAcademiaAPI.Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -18,7 +20,7 @@ namespace ProjetoAcademiaAPI.Application.Features.UserProfiles.UseCases
             var profile = await repository.GetByIdReadOnlyAsync(currentUser.UserId, ct);
             if (profile == null)
             {
-                throw new KeyNotFoundException("Perfil do usuário não encontrado.");
+                throw new NotFoundException(Messages.UserProfileNotFound);
             }
             return profile.ToResponse();
         }

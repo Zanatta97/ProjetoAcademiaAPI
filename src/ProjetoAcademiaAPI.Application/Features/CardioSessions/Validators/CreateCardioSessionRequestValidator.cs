@@ -11,6 +11,10 @@ namespace ProjetoAcademiaAPI.Application.Features.CardioSessions.Validators
     {
         public CreateCardioSessionRequestValidator()
         {
+            RuleFor(x => x.ClientId)
+                .NotEmpty().WithMessage(Messages.ValidationCardioSessionClientIdEmpty)
+                .NotEqual(Guid.Empty).WithMessage(Messages.ValidationCardioSessionClientIdEmpty);
+
             RuleFor(x => x.StartedAt)
                 .NotEmpty().WithMessage(Messages.ValidationCardioSessionStartedAtEmpty)
                 .LessThanOrEqualTo(DateTimeOffset.Now).WithMessage(Messages.ValidationCardioSessionStartedAtFuture);

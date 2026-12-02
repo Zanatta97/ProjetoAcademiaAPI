@@ -1,4 +1,5 @@
-﻿using ProjetoAcademiaAPI.Application.Features.WeightEntries.Mappings;
+﻿using ProjetoAcademiaAPI.Application.Common;
+using ProjetoAcademiaAPI.Application.Features.WeightEntries.Mappings;
 using ProjetoAcademiaAPI.Application.Features.WeightEntries.Responses;
 using ProjetoAcademiaAPI.Application.Interfaces.Repositories;
 using System;
@@ -9,11 +10,11 @@ namespace ProjetoAcademiaAPI.Application.Features.WeightEntries.UseCases
 {
     public sealed class ListWeightEntryUseCase(IWeightEntryRepository repository)
     {
-        public async Task<IEnumerable<WeightEntryResponse>> ExecuteAsync(CancellationToken ct)
+        public async Task<PagedResponse<WeightEntryResponse>> ExecuteAsync(PaginationParameters paging, CancellationToken ct)
         {
-            var entries = await repository.GetAllAsync(ct);
+            var page = await repository.ListAsync(paging, ct);
 
-            return entries.Select(e => e.ToResponse());
+            return page.Map(e => e.ToResponse());
         }
     }
 }

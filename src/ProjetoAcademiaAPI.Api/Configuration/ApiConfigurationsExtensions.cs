@@ -34,6 +34,9 @@ namespace ProjetoAcademiaAPI.Api.Configuration
             //Vincula os serviços com as interfaces correspondentes para injeção de dependência
             services.AddScoped<ICurrentUser, CurrentUserService>();
 
+            // Singleton: o liga/desliga do log detalhado vale para a instância inteira da API.
+            services.AddSingleton<IApiLogSwitch, ApiLogSwitch>();
+
 
             return services;
         }
