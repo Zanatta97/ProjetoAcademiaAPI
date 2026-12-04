@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using ProjetoAcademiaAPI.Api.Logging;
 using ProjetoAcademiaAPI.Domain.Exceptions;
 
 namespace ProjetoAcademiaAPI.Api.Errors
@@ -28,6 +29,9 @@ namespace ProjetoAcademiaAPI.Api.Errors
             {
                 return true;
             }
+
+            // O RequestLoggingMiddleware fica por fora deste handler e lê a exceção daqui.
+            context.SetLoggedExcerption(exception);
 
             // Cria um objeto ProblemDetails com base no tipo da exceção, definindo o status HTTP e o título apropriados.
             ProblemDetails problema = exception switch
