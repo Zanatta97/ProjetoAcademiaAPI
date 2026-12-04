@@ -11,7 +11,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
     public sealed class PlannedSet : EntityBase, IUserOwned
     {
         public Guid UserId { get; private set; }
-        public long WorkoutExcerciseId { get; private set; }
+        public long WorkoutExerciseId { get; private set; }
         public int Order { get; private set; }
         public int Quantity { get; private set; }
         public SetType SetType { get; private set; }
@@ -34,13 +34,13 @@ namespace ProjetoAcademiaAPI.Domain.Entities
                 throw new DomainException(Messages.MaxRepsCannotBeLessThanMinReps);
             }
 
-            if (setType == SetType.Drop && (dropTargetReps is null || dropTargetReps.Length == 0))
+            if (setType == SetType.Drop && (dropTargetReps is null || dropTargetReps.Length < 2))
             {
                 throw new DomainException(Messages.DropSetRequiresDropTargetReps);
             }
 
             UserId = userId;
-            WorkoutExcerciseId = workoutExcerciseId;
+            WorkoutExerciseId = workoutExcerciseId;
             Order = order;
             Quantity = quantity;
             SetType = setType;

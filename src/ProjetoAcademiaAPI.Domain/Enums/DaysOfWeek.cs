@@ -8,6 +8,7 @@ namespace ProjetoAcademiaAPI.Domain.Enums
     /// Especifica os dias da semana como uma enumeração de bandeiras (flags).
     /// </summary>
     /// <remarks>Valores podem ser combinados usando operações bit a bit para representar vários dias.</remarks>
+    [Flags]
     public enum DaysOfWeek
     {
         None = 0,

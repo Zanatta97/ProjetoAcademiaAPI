@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using ProjetoAcademiaAPI.Api.Configuration;
+using ProjetoAcademiaAPI.Api.Logging;
+using ProjetoAcademiaAPI.Application;
 using ProjetoAcademiaAPI.Infra.DI;
 using Scalar.AspNetCore;
 using Serilog;
@@ -10,6 +12,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSerilog((services, cfg) => cfg
     .ReadFrom.Configuration(builder.Configuration)
     .ReadFrom.Services(services));
+
+//Adiciona todos os serviços da aplicação, incluindo casos de uso, validadores, etc.
+builder.Services.AddApplication();
 
 //Adiciona o banco de dados da aplicação com SQL Server, com snake_case e configuração de retry em caso de falha de conexão.
 builder.Services.AddInfra(builder.Configuration);
@@ -25,6 +30,10 @@ app.UseForwardedHeaders();
 
 //Antes de quase tudo, para pegar logs e medir a requisição inteiramente.
 app.UseSerilogRequestLogging();
+
+// Por fora do exception handler, para enxergar a resposta de erro já formatada. Por dentro,
+// a exceção passaria direto e o middleware não saberia o status.
+app.UseMiddleware<RequestLoggindMiddleware>();
 
 //Pega a exceção de qualquer ponto abaixo e retorna um erro padronizado para o cliente, sem expor detalhes do servidor.
 app.UseExceptionHandler();

@@ -23,6 +23,9 @@ namespace ProjetoAcademiaAPI.Api.Configuration
             services.AddValidatedOptions<AppCorsOptions>(AppCorsOptions.SectionName);
             services.AddValidatedOptions<AuthRateLimitOptions>(AuthRateLimitOptions.SectionName);
 
+            services.AddValidatedOptions<ApiLoggingOptions>(ApiLoggingOptions.SectionName);
+            services.AddApiRequestLogging();
+
             services.AddHealthChecks();
             services.AddApiWeb();            
             services.AddApiCors(configuration);
@@ -33,6 +36,9 @@ namespace ProjetoAcademiaAPI.Api.Configuration
 
             //Vincula os serviços com as interfaces correspondentes para injeção de dependência
             services.AddScoped<ICurrentUser, CurrentUserService>();
+
+            // Singleton: o liga/desliga do log detalhado vale para a instância inteira da API.
+            services.AddSingleton<IApiLogSwitch, ApiLogSwitch>();
 
 
             return services;
@@ -197,5 +203,12 @@ namespace ProjetoAcademiaAPI.Api.Configuration
                     });
                 };
             });
+
+        private static void AddApiRequestLogging(this IServiceCollection services)
+        {
+            services.AddSingleton<IApiLogSwitch, ApiLogSwitch>();
+            services.AddSingleton<ApiLogQueue>();
+            services.AddHostedService<ApiLogWriter>();
+        }
     }
 }

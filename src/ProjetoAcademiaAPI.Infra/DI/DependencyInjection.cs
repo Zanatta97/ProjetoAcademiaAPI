@@ -1,10 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using ProjetoAcademiaAPI.Application.Interfaces.Repositories;
 using ProjetoAcademiaAPI.Infra.Context;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using ProjetoAcademiaAPI.Infra.Context.Errors;
+using ProjetoAcademiaAPI.Infra.Repositories;
 
 namespace ProjetoAcademiaAPI.Infra.DI
 {
@@ -27,6 +27,17 @@ namespace ProjetoAcademiaAPI.Infra.DI
                     maxRetryDelay: TimeSpan.FromSeconds(15),
                     errorNumbersToAdd: null))
             .UseSnakeCaseNamingConvention());
+
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IDbErrorClassifier, SqlServerDbErrorClassifier>();
+            services.AddScoped<IApiLogRepository, ApiLogRepository>();
+            services.AddScoped<ICardioSessionRepository, CardioSessionRepository>();
+            services.AddScoped<IExerciseRepository, ExerciseRepository>();
+            services.AddScoped<IUserProfileRepository, UserProfileRepository>();
+            services.AddScoped<IWeightEntryRepository, WeightEntryRepository>();
+            services.AddScoped<IWorkoutRepository, WorkoutRepository>();
+            services.AddScoped<IWorkoutSessionRepository, WorkoutSessionRepository>();
+
             return services;
         }
     }

@@ -15,18 +15,22 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         public Guid ClientId { get; private set; }
         public long WorkoutId { get; private set; }
         //Usado DateTimeOffset para armazenar a data e hora de início da sessão de treino, incluindo o fuso horário.
-        public DateTimeOffset StartedAt { get; private set; } 
+        public DateTimeOffset StartedAt { get; private set; }
         public DateTimeOffset FinishedAt { get; private set; }
         public int DurationSeconds { get; private set; }
         public decimal TotalVolumeKg { get; private set; }
+        public string? Observations { get; private set; }
 
         private WorkoutSession() { }
         
+        public IReadOnlyCollection<SessionSet> Sets => _sets;
+
         public static WorkoutSession Register(Guid userId,
                                               Guid clientId,
                                               long workoutId,
                                               DateTimeOffset startedAt,
-                                              DateTimeOffset finishedAt)
+                                              DateTimeOffset finishedAt,
+                                              string? observations)
         {
 
             if (startedAt > finishedAt)
@@ -42,14 +46,26 @@ namespace ProjetoAcademiaAPI.Domain.Entities
                 WorkoutId = workoutId,
                 StartedAt = startedAt,
                 FinishedAt = finishedAt,
-                DurationSeconds = (int)(finishedAt - startedAt).TotalSeconds
+                DurationSeconds = (int)(finishedAt - startedAt).TotalSeconds,
+                Observations = observations
             };
         }
 
+        /// <summary>
+        /// Adiciona a série realizada à sessão de treino e atualiza o volume total se aplicável.
+        /// </summary>
+        /// <remarks>Atualiza o volume total quando o tipo da série conta para o volume.</remarks>
+        /// <param name="exerciseId">O identificador do exercício.</param>
+        /// <param name="plannedSetId">O identificador da série planejada, se aplicável.</param>
+        /// <param name="setType">O tipo da série.</param>
+        /// <param name="weightKg">O peso executado, em quilogramas.</param>
+        /// <param name="reps">O número de repetições concluídas.</param>
+        /// <param name="completedAt">A data e hora em que a série foi concluída.</param>
+        /// <returns>Retorna a série adicionada.</returns>
         public SessionSet AddSet(long exerciseId, long? plannedSetId, SetType setType,
                                  decimal weightKg, int reps, DateTimeOffset completedAt)
         {
-            var set = new SessionSet(UserId, Id, exerciseId, plannedSetId ?? 0, _sets.Count + 1, weightKg, reps, completedAt);
+            var set = new SessionSet(UserId, Id, exerciseId, plannedSetId, _sets.Count + 1, setType, weightKg, reps, completedAt);
 
             _sets.Add(set);
 

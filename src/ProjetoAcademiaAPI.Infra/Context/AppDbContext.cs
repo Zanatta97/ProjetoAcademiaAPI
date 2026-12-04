@@ -11,6 +11,7 @@ using System.Reflection;
 using Microsoft.Data.SqlClient;
 using ProjetoAcademiaAPI.Domain.Exceptions;
 using ProjetoAcademiaAPI.Infra.Context.Errors;
+using ProjetoAcademiaAPI.Domain.Enums;
 
 namespace ProjetoAcademiaAPI.Infra.Context
 {
@@ -28,7 +29,14 @@ namespace ProjetoAcademiaAPI.Infra.Context
         private Guid CurrentUserId => _currentUser.UserId; // Obtém o ID do usuário atual a partir da instância de ICurrentUser
 
         //Define as entidades que serão mapeadas para o banco de dados, incluindo a tabela de logs da API.
-        public DbSet<ApiLog> ApiLogs { get; set; }
+        public DbSet<ApiLog> ApiLogs => Set<ApiLog>();
+        public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
+        public DbSet<Exercise> Exercises => Set<Exercise>();
+        public DbSet<Workout> Workouts => Set<Workout>();
+        public DbSet<WorkoutSession> WorkoutSessions => Set<WorkoutSession>();
+        public DbSet<CardioSession> CardioSessions => Set<CardioSession>();
+        public DbSet<WeightEntry> WeightEntries => Set<WeightEntry>();
+
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -77,19 +85,38 @@ namespace ProjetoAcademiaAPI.Infra.Context
         {
             // Dados exclusivos do usuário
             builder.Entity<UserProfile>().HasQueryFilter(e => e.UserId == CurrentUserId);
-            /*builder.Entity<Workout>().HasQueryFilter(e => e.UserId == CurrentUserId);
+            builder.Entity<Workout>().HasQueryFilter(e => e.UserId == CurrentUserId);
             builder.Entity<WorkoutExercise>().HasQueryFilter(e => e.UserId == CurrentUserId);
             builder.Entity<PlannedSet>().HasQueryFilter(e => e.UserId == CurrentUserId);
             builder.Entity<WorkoutSession>().HasQueryFilter(e => e.UserId == CurrentUserId);
             builder.Entity<SessionSet>().HasQueryFilter(e => e.UserId == CurrentUserId);
+            builder.Entity<CardioSession>().HasQueryFilter(e => e.UserId == CurrentUserId);
+            builder.Entity<WeightEntry>().HasQueryFilter(e => e.UserId == CurrentUserId);
 
             // Catálogo: exercícios do sistema (UserId nulo) são visíveis para todos,
             // os personalizados só para o dono.
-            builder.Entity<Exercise>().HasQueryFilter(e => e.UserId == null || e.UserId == CurrentUserId);*/
+            builder.Entity<Exercise>().HasQueryFilter(e => e.UserId == null || e.UserId == CurrentUserId);
 
             // ApiLog: sem filtro. O acesso é barrado pela policy AdminOnly.
         }
 
+        protected override void ConfigureConventions(ModelConfigurationBuilder builder)
+        {
+
+            // Configurações de convenções para propriedades do tipo decimal,
+            // definindo a precisão e escala padrão para todas as propriedades decimais no modelo.
+            builder.Properties<decimal>().HavePrecision(6, 2);
+
+            // Configurações de convenções para propriedades do tipo string,
+            // definindo o comprimento máximo padrão para todas as propriedades de string no modelo.
+            builder.Properties<string>().HaveMaxLength(200);
+
+            //Enums são armazenados como strings no banco de dados,
+            //garantindo que os valores dos enums sejam salvos como texto legível em vez de números inteiros.
+            builder.Properties<SetType>().HaveConversion<string>().HaveMaxLength(20);
+            builder.Properties<MuscleGroup>().HaveConversion<string>().HaveMaxLength(30);
+            builder.Properties<DaysOfWeek>().HaveConversion<string>().HaveMaxLength(100);
+        }
 
         // A Application não enxerga EF Core, então a violação de índice único sai daqui como uma
         // exceção de domínio. Sendo assim foi criado um validador de exceções de banco de dados, que é injetado no contexto e usado para classificar as exceções.

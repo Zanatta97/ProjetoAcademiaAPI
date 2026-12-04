@@ -42,7 +42,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
             if (string.IsNullOrWhiteSpace(timeZone))
             {
                 throw new ArgumentException(Messages.TimeZoneCannotBeNullOrEmpty, nameof(timeZone));
-            } else if (!TimeZoneInfo.GetSystemTimeZones().Any(tz => tz.Id.Equals(timeZone, StringComparison.OrdinalIgnoreCase)))
+            } else if (!TimeZoneInfo.TryFindSystemTimeZoneById(timeZone, out _))
             {
                 throw new ArgumentException(String.Format(Messages.InvalidTimeZone(timeZone)), nameof(timeZone));
             }
