@@ -43,7 +43,7 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.UseCases
             foreach (var set in request.Sets.OrderBy(s => s.CompletedAt))
             {
                 var exercise = await exercises.GetByIdAsync(set.ExerciseId, ct)
-                    ?? throw new NotFoundException(Messages.ExerciseNotFount);
+                    ?? throw new NotFoundException(Messages.ExerciseNotFound);
 
                 session.AddSet(
                     set.ExerciseId,

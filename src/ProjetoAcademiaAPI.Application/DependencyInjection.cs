@@ -48,6 +48,7 @@ namespace ProjetoAcademiaAPI.Application
             //UserProfile
             services.AddScoped<GetUserProfileUseCase>();
             services.AddScoped<UpsertUserProfileUseCase>();
+            services.AddScoped<GetUserBMIUseCase>();
 
             //WeightEntry
             services.AddScoped<CreateWeightEntryUseCase>();

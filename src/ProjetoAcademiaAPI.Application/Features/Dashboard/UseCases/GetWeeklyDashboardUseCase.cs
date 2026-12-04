@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using ProjetoAcademiaAPI.Application.Common;
 using ProjetoAcademiaAPI.Application.Features.Dashboard.Requests;
 using ProjetoAcademiaAPI.Application.Features.Dashboard.Responses;
 using ProjetoAcademiaAPI.Application.Features.Workouts.Mappings;
@@ -33,10 +34,10 @@ namespace ProjetoAcademiaAPI.Application.Features.Dashboard.UseCases
             var timeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById(userProfile.TimeZone);
 
             //Calcula o período da semana a partir da data informada ou da data atual
-            var weekStart = MondayOf(request.StartDate ?? Today(timeZoneInfo));
+            var weekStart = DateTimeConversionHelper.MondayOf(request.StartDate ?? DateTimeConversionHelper.Today(timeZoneInfo));
             var weekEnd = weekStart.AddDays(6);
-            var periodStart = StartOfDayUtc(weekStart, timeZoneInfo);
-            var periodEnd = StartOfDayUtc(weekStart.AddDays(7), timeZoneInfo);
+            var periodStart = DateTimeConversionHelper.StartOfDayUtc(weekStart, timeZoneInfo);
+            var periodEnd = DateTimeConversionHelper.StartOfDayUtc(weekStart.AddDays(7), timeZoneInfo);
 
             //Dados das sessões de treino e cardio concluídas na semana
             var sessions = await workoutSessionRepository.GetByPeriodAsync(periodStart, periodEnd, ct);
@@ -93,8 +94,8 @@ namespace ProjetoAcademiaAPI.Application.Features.Dashboard.UseCases
             )
         {
             //Agrupa as sessões de treino e cardio por dia, considerando o fuso horário do usuário
-            var sessionsByDay = sessions.ToLookup(s => ToLocalDate(s.StartedAt, tz));
-            var cardiosByDay = cardios.ToLookup(c => ToLocalDate(c.StartedAt, tz));
+            var sessionsByDay = sessions.ToLookup(s => DateTimeConversionHelper.ToLocalDate(s.StartedAt, tz));
+            var cardiosByDay = cardios.ToLookup(c => DateTimeConversionHelper.ToLocalDate(c.StartedAt, tz));
 
             //Cria a lista de dias da semana, com os treinos planejados, sessões concluídas e minutos de cardio
             return Enumerable.Range(0, 7)
@@ -126,59 +127,6 @@ namespace ProjetoAcademiaAPI.Application.Features.Dashboard.UseCases
                             .ToList(),
                         CardioMinutesCompleted: cardiosByDay[date].Sum(c => c.DurationSeconds) / 60);
                 }).ToList();
-
-        }
-
-
-        /// <summary>
-        /// Retorna a segunda-feira da semana que contém a data especificada.
-        /// A semana é considerada como começando na segunda-feira e terminando no domingo.
-        /// </summary>
-        /// <param name="date">A data para a qual determinar a segunda-feira.</param>
-        /// <returns>A segunda-feira da semana que contém a data especificada.</returns>
-        private static DateOnly MondayOf(DateOnly date)
-        {
-            //Semana começa no domingo (0) no C# e no .NET
-            //Então para obter a segunda-feira, Adicionamos 6 ao valor do dia,
-            //e como na segunda (1) somando os seis ficariam 7
-            //ao buscar somente o resto da divisão por 7,
-            //teremos o valor correto para subtrair do dia informado.
-            //Exemplo: Se o dia informado for uma segunda-feira (1), então 1 + 6 = 7, e 7 % 7 = 0,
-            //então subtraímos 0 do dia informado, permanecendo na segunda-feira.
-            return date.AddDays(-(((int)date.DayOfWeek + 6) % 7));
-        }
-
-        /// <summary>
-        /// Pega a data atual no fuso horário especificado.
-        /// </summary>
-        /// <param name="tz">O fuso horário usado para determinar a data atual.</param>
-        /// <returns>A data atual no fuso horário especificado.</returns>
-        private static DateOnly Today(TimeZoneInfo tz)
-        {
-            return ToLocalDate(DateTimeOffset.UtcNow, tz);
-        }
-
-        /// <summary>
-        /// Converte uma data e hora para a data local correspondente no fuso horário especificado.
-        /// </summary>
-        /// <param name="date">A data e hora a ser convertida.</param>
-        /// <param name="tz">O fuso horário usado para a conversão.</param>
-        /// <returns>A data local correspondente a <paramref name="date"/> no fuso horário <paramref name="tz"/>.</returns>
-        private static DateOnly ToLocalDate(DateTimeOffset date, TimeZoneInfo tz)
-        {
-            return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(date, tz).DateTime);
-        }
-
-        /// <summary>
-        /// Pega o início do dia (00:00) em UTC para a data especificada, considerando o fuso horário fornecido.
-        /// </summary>
-        /// <param name="date">A data para a qual obter o início do dia.</param>
-        /// <param name="tz">O fuso horário usado para determinar o deslocamento UTC.</param>
-        /// <returns>A <see cref="DateTimeOffset"/> representando o início da data especificada em UTC.</returns>
-        private static DateTimeOffset StartOfDayUtc(DateOnly date, TimeZoneInfo tz)
-        {
-            var local = date.ToDateTime(TimeOnly.MinValue);
-            return new DateTimeOffset(local, tz.GetUtcOffset(local)).ToUniversalTime();
         }
     }
 }

@@ -43,5 +43,25 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
         /// <param name="end">O fim do período.</param>
         /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
         Task<decimal> SumVolumeByPeriodAsync(DateTimeOffset start, DateTimeOffset end, CancellationToken ct);
+
+        /// <summary>
+        /// Retorna a melhor série de cada sessão de treino para o exercício informado, considerando
+        /// apenas as séries do tipo Working ou Drop concluídas dentro do período.
+        /// A melhor série é a de maior carga; com a mesma carga, a de mais repetições; persistindo o
+        /// empate, a de maior Id (a registrada por último).
+        /// </summary>
+        /// <remarks>
+        /// O agrupamento é por sessão, não por dia: o dia depende do fuso do perfil, que o SQL Server
+        /// não converte. Quem chama agrupa por data local quando houver mais de uma sessão no mesmo dia.
+        /// </remarks>
+        /// <param name="start">O início do período, inclusive, comparado com o término de cada série.</param>
+        /// <param name="end">O fim do período, exclusivo.</param>
+        /// <param name="exerciseId">O identificador do exercício.</param>
+        /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
+        /// <returns>
+        /// Uma série por sessão, em ordem cronológica de término, sem rastreamento. Lista vazia quando
+        /// não há séries no período.
+        /// </returns>
+        Task<IReadOnlyList<SessionSet>> ListBestSetsByPeriodAndExerciseAsync(DateTimeOffset start, DateTimeOffset end, long? exerciseId, CancellationToken ct);
     }
 }

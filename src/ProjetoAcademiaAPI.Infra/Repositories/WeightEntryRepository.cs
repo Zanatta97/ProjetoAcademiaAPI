@@ -29,5 +29,19 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
                 .ThenByDescending(x => x.Id)
                 .ToPagedResponseAsync(paging, ct);
         }
+
+        /// <summary>
+        /// Retorna o registro de peso mais recente, ou null se não houver registros.
+        /// </summary>
+        /// <param name="ct">O Token usado para cancelar a operação assíncrona.</param>
+        public async Task<WeightEntry?> GetLastWeightEntryAsync(CancellationToken ct)
+        {
+            return await _context.Set<WeightEntry>()
+                .AsNoTracking()
+                .OrderByDescending(x => x.EntryDate)
+                .ThenByDescending(x => x.Id)
+                .FirstOrDefaultAsync(ct);
+
+        }
     }
 }

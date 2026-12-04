@@ -33,5 +33,12 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
         /// <param name="paging">Página e tamanho da página.</param>
         /// <param name="ct">Token de cancelamento</param>
         public Task<PagedResponse<Exercise>> ListIncludingArchivedAsync(string? search, MuscleGroup? muscleGroup, PaginationParameters paging, CancellationToken ct);
+
+
+        /// <summary>
+        /// Retorna os exercícios com os Ids informados, sem paginação, ordenados por nome e desempatados pelo Id.
+        /// </summary>
+        public Task<IReadOnlyList<Exercise>> ListByIdsAsync(
+            IEnumerable<long> exerciseIds, bool includeArchived, CancellationToken ct);
     }
 }

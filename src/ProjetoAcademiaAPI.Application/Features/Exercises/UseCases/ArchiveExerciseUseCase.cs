@@ -14,7 +14,7 @@ namespace ProjetoAcademiaAPI.Application.Features.Exercises.UseCases
         public async Task<ExerciseResponse> ExecuteAsync(long id, CancellationToken ct)
         {
             var exercise = await repository.GetByIdAsync(id, ct)
-                ?? throw new NotFoundException(Messages.ExerciseNotFount);
+                ?? throw new NotFoundException(Messages.ExerciseNotFound);
 
             exercise.Archive();
 

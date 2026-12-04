@@ -14,5 +14,12 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
         /// <param name="paging">Página e tamanho da página.</param>
         /// <param name="ct">Token de cancelamento</param>
         public Task<PagedResponse<WeightEntry>> ListAsync(PaginationParameters paging, CancellationToken ct);
+
+
+        /// <summary>
+        /// Retorna o registro de peso mais recente, ou null se não houver registros.
+        /// </summary>
+        /// <param name="ct">O Token usado para cancelar a operação assíncrona.</param>
+        public Task<WeightEntry?> GetLastWeightEntryAsync(CancellationToken ct);
     }
 }

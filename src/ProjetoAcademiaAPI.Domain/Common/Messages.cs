@@ -19,7 +19,7 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string StartTimeCannotBeAfterEndTime = "A data de início não pode ser posterior à data de término.";
         public const string WeightMustBeGreaterThanZero = "O peso informado deve ser maior que 0.";
         public const string WeightEntryNotFound = "Registro de Peso não encontrado.";
-        public const string ExerciseNotFount = "Exercício não encontrado.";
+        public const string ExerciseNotFound = "Exercício não encontrado.";
         public const string WorkoutSessionNotFount = "Sessão de treino não encontrada.";
         #endregion
 
@@ -56,6 +56,8 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string ValidationUserProfileTimeZoneInvalid = "Fuso horário informado inválido.";
         public const string UserProfileAlreadyExists = "Já existe um perfil para o usuário com o Id informado.";
         public const string UserProfileNotFound = "Perfil do usuário não encontrado.";
+        public const string NoWeightEntriesFound = "Nenhum registro de Peso encontrado para o usuário.";
+        public const string UserHeightNotSet = "A altura do usuário não está definida.";
         #endregion
 
         #region WeightEntry
@@ -117,6 +119,8 @@ namespace ProjetoAcademiaAPI.Domain.Common
         // {MaxLength} é substituído pelo FluentValidation com o limite da regra MaximumLength.
         public const string ValidationApiLogPathTooLong = "O caminho deve ter no máximo {MaxLength} caracteres.";
         #endregion
+
+        public const string IncludeArchivedExercisesCannotBeEmpty = "Informe se deseja incluir exercícios arquivados ou não.";
 
         #endregion FeaturesValidations
 
