@@ -96,5 +96,30 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
 
             return query;
         }
+
+
+        /// <summary>
+        /// Retorna os exercícios com os Ids informados, sem paginação, ordenados por nome e desempatados pelo Id.
+        /// </summary>
+        public async Task<IReadOnlyList<Exercise>> ListByIdsAsync(
+            IEnumerable<long> exerciseIds, bool includeArchived, CancellationToken ct)
+        {
+            var ids = exerciseIds.Distinct().ToList();
+
+            if (ids.Count == 0)
+                return [];
+
+            var query = _context.Set<Exercise>()
+                .AsNoTracking()
+                .Where(e => ids.Contains(e.Id));
+
+            if (!includeArchived)
+                query = query.Where(e => !e.IsArchived);
+
+            return await query
+                .OrderBy(e => e.Name)
+                .ThenBy(e => e.Id)
+                .ToListAsync(ct);
+        }
     }
 }

@@ -9,7 +9,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
     {
         public Guid UserId { get; internal set; }
         public DateOnly EntryDate { get; internal set; }
-        public decimal Weight { get; internal set; }
+        public decimal WeightKg { get; internal set; }
 
         private WeightEntry() { }
 
@@ -20,7 +20,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
 
             UserId = userId;
             EntryDate = entryDate;
-            Weight = weight;
+            WeightKg = weight;
         }
     }
 }

@@ -12,7 +12,7 @@ namespace ProjetoAcademiaAPI.Application.Features.WeightEntries.Mappings
         public static WeightEntryResponse ToResponse(this WeightEntry weightEntry) => new(
             weightEntry.UserId,
             weightEntry.EntryDate,
-            weightEntry.Weight);
+            weightEntry.WeightKg);
 
     }
 }

@@ -37,10 +37,6 @@ namespace ProjetoAcademiaAPI.Api.Configuration
             //Vincula os serviços com as interfaces correspondentes para injeção de dependência
             services.AddScoped<ICurrentUser, CurrentUserService>();
 
-            // Singleton: o liga/desliga do log detalhado vale para a instância inteira da API.
-            services.AddSingleton<IApiLogSwitch, ApiLogSwitch>();
-
-
             return services;
         }
 
@@ -68,6 +64,11 @@ namespace ProjetoAcademiaAPI.Api.Configuration
             //Adiciona os controllers da API e configura o serializador JSON para converter enums em strings
             services.AddControllers()
                 .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+            // O OpenAPI lê as opções de JSON daqui, não do AddControllers.
+            // Sem isso o Scalar documenta os enums como número.
+            services.ConfigureHttpJsonOptions(options =>
+                options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
             //Adiciona o middleware de tratamento de exceções e personaliza os detalhes do problema para incluir o traceId
             services.AddProblemDetails(options => options.CustomizeProblemDetails = 

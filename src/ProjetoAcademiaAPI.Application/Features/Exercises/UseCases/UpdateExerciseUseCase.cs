@@ -21,7 +21,7 @@ namespace ProjetoAcademiaAPI.Application.Features.Exercises.UseCases
             await validator.ValidateAndThrowAsync(request);
 
             var existingExercise = await repository.GetByIdAsync(id, ct)
-                ?? throw new NotFoundException(Messages.ExerciseNotFount);
+                ?? throw new NotFoundException(Messages.ExerciseNotFound);
 
             existingExercise.Update(request.Name, request.MuscleGroup, request.Observations);
 
