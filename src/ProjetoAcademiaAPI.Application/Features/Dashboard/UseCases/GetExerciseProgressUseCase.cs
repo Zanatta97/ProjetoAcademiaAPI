@@ -22,14 +22,14 @@ namespace ProjetoAcademiaAPI.Application.Features.Dashboard.UseCases
         IValidator<GetExerciseProgressRequest> validator
         )
     {
-        public async Task<GetExercisesProgressResponse> ExecuteAsync(GetExerciseProgressRequest request, CancellationToken ct)
+        public async Task<GetExercisesProgressResponse> ExecuteAsync(long id, GetExerciseProgressRequest request, CancellationToken ct)
         {
             await validator.ValidateAndThrowAsync(request, ct);
 
             var userProfile = await userProfiles.GetByIdAsync(currentUser.UserId, ct)
                 ?? new UserProfile(currentUser.UserId);
 
-            var exercise = await exercises.GetByIdAsync(request.ExerciseId, ct)
+            var exercise = await exercises.GetByIdAsync(id, ct)
                 ??throw new NotFoundException(Messages.ExerciseNotFound);
 
             var tz = TimeZoneInfo.FindSystemTimeZoneById(userProfile.TimeZone);
@@ -40,7 +40,7 @@ namespace ProjetoAcademiaAPI.Application.Features.Dashboard.UseCases
             var bestSets = await workoutSessions.ListBestSetsByPeriodAndExerciseAsync(
                 periodStart,
                 periodEnd,
-                request.ExerciseId,
+                id,
                 ct
             );
 

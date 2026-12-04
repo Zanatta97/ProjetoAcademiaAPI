@@ -21,6 +21,7 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string WeightEntryNotFound = "Registro de Peso não encontrado.";
         public const string ExerciseNotFound = "Exercício não encontrado.";
         public const string WorkoutSessionNotFount = "Sessão de treino não encontrada.";
+        public const string CardioSessionNotFound = "Sessão de cardio não encontrada.";
         #endregion
 
         #region FeaturesValidations

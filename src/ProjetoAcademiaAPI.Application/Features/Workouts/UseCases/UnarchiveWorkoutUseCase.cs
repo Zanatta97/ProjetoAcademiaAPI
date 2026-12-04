@@ -8,7 +8,7 @@ using System.Text;
 
 namespace ProjetoAcademiaAPI.Application.Features.Workouts.UseCases
 {
-    public sealed class UnarchiveWorkoutUserCase(IWorkoutRepository workouts, IUnitOfWork unitOfWork)
+    public sealed class UnarchiveWorkoutUseCase(IWorkoutRepository workouts, IUnitOfWork unitOfWork)
     {
         public async Task<WorkoutResponse> ExecuteAsync(long workoutId, CancellationToken ct)
         {

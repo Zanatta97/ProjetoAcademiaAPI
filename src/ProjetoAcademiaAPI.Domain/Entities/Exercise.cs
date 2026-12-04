@@ -1,5 +1,6 @@
 ﻿using ProjetoAcademiaAPI.Domain.Common;
 using ProjetoAcademiaAPI.Domain.Enums;
+using ProjetoAcademiaAPI.Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -30,7 +31,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         {
             if (IsGlobal)
             {
-                throw new InvalidOperationException(Messages.UpdateGlobalExerciseNotAllowed);
+                throw new DomainException(Messages.UpdateGlobalExerciseNotAllowed);
             }
 
             Name = name;
@@ -42,7 +43,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         {
             if (IsGlobal)
             {
-                throw new InvalidOperationException(Messages.UpdateGlobalExerciseNotAllowed);
+                throw new DomainException(Messages.UpdateGlobalExerciseNotAllowed);
             }
             
             IsArchived = true;

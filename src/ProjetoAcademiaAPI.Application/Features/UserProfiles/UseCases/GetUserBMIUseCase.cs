@@ -33,7 +33,7 @@ namespace ProjetoAcademiaAPI.Application.Features.UserProfiles.UseCases
 
             if (!userProfile.HeightCm.HasValue || userProfile.HeightCm.Value <= 0)
             {
-                throw new InvalidOperationException(Messages.UserHeightNotSet);
+                throw new DomainException(Messages.UserHeightNotSet);
             }
 
             //Altera a altura de centímetros para metros, para o cálculo do IMC

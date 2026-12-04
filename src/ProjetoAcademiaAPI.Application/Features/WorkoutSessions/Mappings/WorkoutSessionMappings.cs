@@ -10,7 +10,7 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Mappings
     {
         public static WorkoutSessionResponse ToResponse(this WorkoutSession workoutSession)
         {
-            return new WorkoutSessionResponse(
+            return new WorkoutSessionResponse(workoutSession.Id,
                 workoutSession.ClientId,
                 workoutSession.WorkoutId,
                 workoutSession.StartedAt,

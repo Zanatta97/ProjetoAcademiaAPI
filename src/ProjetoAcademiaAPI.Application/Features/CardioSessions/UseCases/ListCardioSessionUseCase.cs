@@ -1,6 +1,6 @@
 ﻿using ProjetoAcademiaAPI.Application.Common;
 using ProjetoAcademiaAPI.Application.Features.CardioSessions.Mappings;
-using ProjetoAcademiaAPI.Application.Features.CardioSessions.Reponses;
+using ProjetoAcademiaAPI.Application.Features.CardioSessions.Responses;
 using ProjetoAcademiaAPI.Application.Interfaces.Repositories;
 using System;
 using System.Collections.Generic;

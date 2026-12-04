@@ -17,11 +17,9 @@ namespace ProjetoAcademiaAPI.Application.Features.UserProfiles.UseCases
     {
         public async Task<UserProfileResponse> ExecuteAsync(CancellationToken ct)
         {
-            var profile = await repository.GetByIdReadOnlyAsync(currentUser.UserId, ct);
-            if (profile == null)
-            {
-                throw new NotFoundException(Messages.UserProfileNotFound);
-            }
+            var profile = await repository.GetByIdReadOnlyAsync(currentUser.UserId, ct)
+                ?? new Domain.Entities.UserProfile(currentUser.UserId);
+
             return profile.ToResponse();
         }
     }
