@@ -43,5 +43,19 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
                 .Where(s => s.StartedAt >= start && s.StartedAt < end)
                 .ToListAsync(ct);
         }
+
+
+        /// <summary>
+        /// Busca a sessão pelo ClientId gerado no app, com as séries. Usado na idempotência:
+        /// um reenvio devolve o que já foi gravado.
+        /// </summary>
+        /// <param name="clientId"></param>
+        /// <param name="ct"></param>
+        /// <returns></returns>
+        public async Task<CardioSession?> GetByClientIdAsync(Guid clientId, CancellationToken ct)
+        {
+            return await _context.Set<CardioSession>().AsNoTracking()
+                .FirstOrDefaultAsync(s => s.ClientId == clientId, ct);
+        }
     }
 }

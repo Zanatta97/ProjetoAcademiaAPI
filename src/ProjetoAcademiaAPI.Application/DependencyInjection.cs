@@ -31,6 +31,7 @@ namespace ProjetoAcademiaAPI.Application
             services.AddScoped<UpdateApiLogSettingsUseCase>();
 
             //CardioSession
+            services.AddScoped<GetCardioSessionUseCase>();
             services.AddScoped<CreateCardioSessionUseCase>();
             services.AddScoped<ListCardioSessionUseCase>();
 
@@ -54,13 +55,14 @@ namespace ProjetoAcademiaAPI.Application
             services.AddScoped<CreateWeightEntryUseCase>();
             services.AddScoped<DeleteWeightEntryUseCase>();
             services.AddScoped<ListWeightEntryUseCase>();
+            services.AddScoped<GetWeightEntryUseCase>();
 
             //Workout
             services.AddScoped<ArchiveWorkoutUseCase>();
             services.AddScoped<CreateWorkoutUseCase>();
             services.AddScoped<GetWorkoutByIdUseCase>();
             services.AddScoped<ListWorkoutsUseCase>();
-            services.AddScoped<UnarchiveWorkoutUserCase>();
+            services.AddScoped<UnarchiveWorkoutUseCase>();
             services.AddScoped<UpdateWorkoutUseCase>();
 
             //WorkoutSession

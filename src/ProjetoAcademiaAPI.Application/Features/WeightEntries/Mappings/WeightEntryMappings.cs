@@ -10,6 +10,7 @@ namespace ProjetoAcademiaAPI.Application.Features.WeightEntries.Mappings
     public static class WeightEntryMappings
     {
         public static WeightEntryResponse ToResponse(this WeightEntry weightEntry) => new(
+            weightEntry.Id,
             weightEntry.UserId,
             weightEntry.EntryDate,
             weightEntry.WeightKg);

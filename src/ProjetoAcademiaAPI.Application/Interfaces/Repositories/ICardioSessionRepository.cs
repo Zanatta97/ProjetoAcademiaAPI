@@ -22,5 +22,15 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
         /// <param name="end">O fim do período.</param>
         /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
         Task<IEnumerable<CardioSession>> GetByPeriodAsync(DateTimeOffset start, DateTimeOffset end, CancellationToken ct);
+
+
+        /// <summary>
+        /// Busca a sessão pelo ClientId gerado no app, com as séries. Usado na idempotência:
+        /// um reenvio devolve o que já foi gravado.
+        /// </summary>
+        /// <param name="clientId"></param>
+        /// <param name="ct"></param>
+        /// <returns></returns>
+        public Task<CardioSession?> GetByClientIdAsync(Guid clientId, CancellationToken ct);
     }
 }

@@ -18,7 +18,7 @@ namespace ProjetoAcademiaAPI.Application.Features.Exercises.UseCases
     {
         public async Task<ExerciseResponse> ExecuteAsync(long id, UpdateExerciseRequest request, CancellationToken ct)
         {
-            await validator.ValidateAndThrowAsync(request);
+            await validator.ValidateAndThrowAsync(request, ct);
 
             var existingExercise = await repository.GetByIdAsync(id, ct)
                 ?? throw new NotFoundException(Messages.ExerciseNotFound);

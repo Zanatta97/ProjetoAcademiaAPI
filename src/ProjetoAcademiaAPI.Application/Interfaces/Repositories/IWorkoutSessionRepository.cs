@@ -9,6 +9,13 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
 {
     public interface IWorkoutSessionRepository : IRepository<WorkoutSession>
     {
+        /// <summary>
+        /// Busca a sessão pelo ClientId gerado no app, com as séries. Usado na idempotência:
+        /// um reenvio devolve o que já foi gravado.
+        /// </summary>
+        /// <param name="clientId"></param>
+        /// <param name="ct"></param>
+        /// <returns></returns>
         public Task<WorkoutSession?> GetByClientIdAsync(Guid clientId, CancellationToken ct);
 
         /// <summary>
