@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using ProjetoAcademiaAPI.Domain.Common;
 using ProjetoAcademiaAPI.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -12,6 +13,9 @@ namespace ProjetoAcademiaAPI.Infra.Configuration
     {
         public void Configure(EntityTypeBuilder<UserProfile> builder)
         {
+            // Nome com acento: fica Unicode (nvarchar).
+            builder.Property(p => p.Name).HasMaxLength(FieldLenghts.Name);
+
             // Única entidade fora do EntityBase: a convenção não acha a chave sozinha.
             builder.HasKey(p => p.UserId);
 

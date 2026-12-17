@@ -9,6 +9,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
     public sealed class UserProfile : IUserOwned
     {
         public Guid UserId { get; private set; }
+        public string? Name { get; private set; }
         public int? HeightCm { get; private set; }
         public int WeeklyCardioGoalMinutes { get; private set; } = 0;
         public int DefaultRestTimeSeconds { get; private set; } = 90;
@@ -21,8 +22,16 @@ namespace ProjetoAcademiaAPI.Domain.Entities
             UserId = userId;
         }
 
-        public void Update(int? heightCm, int weeklyCardioGoalMinutes, int defaultRestTimeSeconds, string timeZone)
+        public void Update(string? name, int? heightCm, int weeklyCardioGoalMinutes, int defaultRestTimeSeconds, string timeZone)
         {
+            // Vazio ou só espaços vira null: assim o app sabe que não há nome e usa a saudação sem ele.
+            Name = string.IsNullOrWhiteSpace(name) ? null : name.Trim();
+
+            if (Name is not null && Name.Length > FieldLenghts.Name)
+            {
+                throw new ArgumentException(Messages.UserProfileNameTooLong, nameof(name));
+            }
+
             HeightCm = heightCm;
 
             if (weeklyCardioGoalMinutes < 0)

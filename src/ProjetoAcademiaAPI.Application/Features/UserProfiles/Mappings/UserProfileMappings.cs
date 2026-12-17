@@ -11,6 +11,7 @@ namespace ProjetoAcademiaAPI.Application.Features.UserProfiles.Mappings
     {
         public static UserProfileResponse ToResponse(this UserProfile userProfile) => new(
             userProfile.UserId,
+            userProfile.Name,
             userProfile.HeightCm,
             userProfile.WeeklyCardioGoalMinutes,
             userProfile.DefaultRestTimeSeconds,

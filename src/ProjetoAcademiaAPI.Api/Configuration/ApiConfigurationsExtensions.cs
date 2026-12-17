@@ -7,6 +7,7 @@ using ProjetoAcademiaAPI.Api.Logging;
 using ProjetoAcademiaAPI.Api.Services;
 using ProjetoAcademiaAPI.Application.Interfaces;
 using ProjetoAcademiaAPI.Infra.Context;
+using ProjetoAcademiaAPI.Infra.Identity;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using static System.Net.WebRequestMethods;
@@ -127,7 +128,8 @@ namespace ProjetoAcademiaAPI.Api.Configuration
         private static void AddApiIdentity(this IServiceCollection services, IConfiguration configuration)
         {
             // Adiciona os serviços de identidade com usuários e funções, usando o Entity Framework para armazenamento
-            services.AddIdentityApiEndpoints<IdentityUser<Guid>>(options => {
+            services.AddIdentityApiEndpoints<IdentityUser<Guid>>(options =>
+            {
                 options.Password.RequiredLength = 8; // Define o comprimento mínimo da senha como 8 caracteres
                 options.Password.RequireDigit = false;
                 options.Password.RequireLowercase = false;
@@ -137,7 +139,8 @@ namespace ProjetoAcademiaAPI.Api.Configuration
                 options.User.RequireUniqueEmail = true;
             })
             .AddRoles<IdentityRole<Guid>>() // Adiciona suporte para funções de identidade
-            .AddEntityFrameworkStores<AppDbContext>(); // Adiciona o armazenamento do Entity Framework para usuários e funções
+            .AddEntityFrameworkStores<AppDbContext>() // Adiciona o armazenamento do Entity Framework para usuários e funções
+            .AddUserManager<AppUserManager>(); // Adiciona o gerenciador de usuários personalizado
 
             // Configura as opções de expiração de token portador e token de atualização
             services.Configure<BearerTokenOptions>(IdentityConstants.BearerScheme, options =>
@@ -148,7 +151,7 @@ namespace ProjetoAcademiaAPI.Api.Configuration
 
             // Adiciona a política de autorização apenas para administradores
             services.AddAuthorizationBuilder()
-                .AddPolicy(AuthorizationPolicies.AdminOnly, policy => policy.RequireRole("Admin"));
+                .AddPolicy(AuthorizationPolicies.AdminOnly, policy => policy.RequireRole(AppRoles.Admin));
         }
 
         /// <summary>

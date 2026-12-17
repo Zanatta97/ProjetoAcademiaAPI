@@ -14,6 +14,7 @@ namespace ProjetoAcademiaAPI.Application.Features.UserProfiles.Responses
     /// <param name="TimeZone">O identificador do fuso horário do usuário.</param>
     public sealed record UserProfileResponse(
         Guid UserId,
+        string? Name,
         int? HeightCm,
         int WeeklyCardioGoalMinutes,
         int DefaultRestTimeSeconds,

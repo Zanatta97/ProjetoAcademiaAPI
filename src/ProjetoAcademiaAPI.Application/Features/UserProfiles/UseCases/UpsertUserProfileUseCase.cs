@@ -35,6 +35,7 @@ namespace ProjetoAcademiaAPI.Application.Features.UserProfiles.UseCases
 
             //Altera os dados com as informações do request
             profile.Update(
+                request.Name,
                 request.HeightCm,
                 request.WeeklyCardioGoalMinutes,
                 request.DefaultRestTimeSeconds,

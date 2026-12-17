@@ -5,6 +5,7 @@ using System.Text;
 namespace ProjetoAcademiaAPI.Application.Features.UserProfiles.Requests
 {
     public sealed record UpsertUserProfileRequest(
+        string? Name,
         int? HeightCm,
         int WeeklyCardioGoalMinutes,
         int DefaultRestTimeSeconds,

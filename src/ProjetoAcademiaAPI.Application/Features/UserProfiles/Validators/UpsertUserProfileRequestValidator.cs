@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using ProjetoAcademiaAPI.Application.Features.UserProfiles.Requests;
 using ProjetoAcademiaAPI.Domain.Common;
+using ProjetoAcademiaAPI.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -12,6 +13,10 @@ namespace ProjetoAcademiaAPI.Application.Features.UserProfiles.Validators
     {
         public UpsertUserProfileRequestValidator()
         {
+            RuleFor(x => x.Name)
+                .MaximumLength(FieldLenghts.Name)
+                .WithMessage(Messages.UserProfileNameTooLong);
+
             RuleFor(x => x.HeightCm)
                 .InclusiveBetween(50, 300)
                 .WithMessage(Messages.ValidationUserProfileHeightReage)
