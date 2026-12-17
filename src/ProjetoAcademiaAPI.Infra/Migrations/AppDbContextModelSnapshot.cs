@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217132045_AddUserProfileName";
+    public override string LastMigrationId => "20261217140937_ExercisesSeed";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -480,6 +480,832 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         IsArchived = false,
                         MuscleGroup = "Chest",
                         Name = "Supino Reto"
+                    },
+                    new
+                    {
+                        Id = 2L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Supino Reto com Halteres"
+                    },
+                    new
+                    {
+                        Id = 3L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Supino Inclinado com Barra"
+                    },
+                    new
+                    {
+                        Id = 4L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Supino Inclinado com Halteres"
+                    },
+                    new
+                    {
+                        Id = 5L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Supino Declinado"
+                    },
+                    new
+                    {
+                        Id = 6L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Supino Máquina"
+                    },
+                    new
+                    {
+                        Id = 7L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Crucifixo"
+                    },
+                    new
+                    {
+                        Id = 8L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Crucifixo Inclinado"
+                    },
+                    new
+                    {
+                        Id = 9L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Crossover"
+                    },
+                    new
+                    {
+                        Id = 10L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Voador (Peck Deck)"
+                    },
+                    new
+                    {
+                        Id = 11L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Pullover com Halteres"
+                    },
+                    new
+                    {
+                        Id = 12L,
+                        IsArchived = false,
+                        MuscleGroup = "Chest",
+                        Name = "Flexão de Braço"
+                    },
+                    new
+                    {
+                        Id = 13L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Barra Fixa"
+                    },
+                    new
+                    {
+                        Id = 14L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Barra Fixa Supinada"
+                    },
+                    new
+                    {
+                        Id = 15L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Puxada Frontal"
+                    },
+                    new
+                    {
+                        Id = 16L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Puxada com Triângulo"
+                    },
+                    new
+                    {
+                        Id = 17L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Pull Down"
+                    },
+                    new
+                    {
+                        Id = 18L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Remada Curvada"
+                    },
+                    new
+                    {
+                        Id = 19L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Remada Serrote"
+                    },
+                    new
+                    {
+                        Id = 20L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Remada Baixa"
+                    },
+                    new
+                    {
+                        Id = 21L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Remada Cavalinho"
+                    },
+                    new
+                    {
+                        Id = 22L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Remada na Máquina"
+                    },
+                    new
+                    {
+                        Id = 23L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Levantamento Terra"
+                    },
+                    new
+                    {
+                        Id = 24L,
+                        IsArchived = false,
+                        MuscleGroup = "Back",
+                        Name = "Hiperextensão Lombar"
+                    },
+                    new
+                    {
+                        Id = 25L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Desenvolvimento com Barra"
+                    },
+                    new
+                    {
+                        Id = 26L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Desenvolvimento com Halteres"
+                    },
+                    new
+                    {
+                        Id = 27L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Desenvolvimento na Máquina"
+                    },
+                    new
+                    {
+                        Id = 28L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Desenvolvimento Arnold"
+                    },
+                    new
+                    {
+                        Id = 29L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Elevação Lateral com Halteres"
+                    },
+                    new
+                    {
+                        Id = 30L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Elevação Lateral na Polia"
+                    },
+                    new
+                    {
+                        Id = 31L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Elevação Lateral Inclinada"
+                    },
+                    new
+                    {
+                        Id = 32L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Elevação Frontal com Halteres"
+                    },
+                    new
+                    {
+                        Id = 33L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Elevação Frontal com Barra"
+                    },
+                    new
+                    {
+                        Id = 34L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Remada Alta com Barra"
+                    },
+                    new
+                    {
+                        Id = 35L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Face Pull"
+                    },
+                    new
+                    {
+                        Id = 36L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Voador Invertido"
+                    },
+                    new
+                    {
+                        Id = 37L,
+                        IsArchived = false,
+                        MuscleGroup = "Shoulders",
+                        Name = "Crucifixo Invertido com Halteres"
+                    },
+                    new
+                    {
+                        Id = 38L,
+                        IsArchived = false,
+                        MuscleGroup = "Trapezius",
+                        Name = "Encolhimento com Barra"
+                    },
+                    new
+                    {
+                        Id = 39L,
+                        IsArchived = false,
+                        MuscleGroup = "Trapezius",
+                        Name = "Encolhimento com Halteres"
+                    },
+                    new
+                    {
+                        Id = 40L,
+                        IsArchived = false,
+                        MuscleGroup = "Trapezius",
+                        Name = "Encolhimento no Smith"
+                    },
+                    new
+                    {
+                        Id = 41L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Direta com Barra"
+                    },
+                    new
+                    {
+                        Id = 42L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Direta na Polia"
+                    },
+                    new
+                    {
+                        Id = 43L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Alternada"
+                    },
+                    new
+                    {
+                        Id = 44L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Simultânea"
+                    },
+                    new
+                    {
+                        Id = 45L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Concentrada"
+                    },
+                    new
+                    {
+                        Id = 46L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Inclinada"
+                    },
+                    new
+                    {
+                        Id = 47L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Scott"
+                    },
+                    new
+                    {
+                        Id = 48L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Spider"
+                    },
+                    new
+                    {
+                        Id = 49L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Martelo"
+                    },
+                    new
+                    {
+                        Id = 50L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Martelo na Corda"
+                    },
+                    new
+                    {
+                        Id = 51L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Arrastada"
+                    },
+                    new
+                    {
+                        Id = 52L,
+                        IsArchived = false,
+                        MuscleGroup = "Biceps",
+                        Name = "Rosca Zottman"
+                    },
+                    new
+                    {
+                        Id = 53L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Tríceps Corda"
+                    },
+                    new
+                    {
+                        Id = 54L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Tríceps Pulley com Barra"
+                    },
+                    new
+                    {
+                        Id = 55L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Tríceps Invertido"
+                    },
+                    new
+                    {
+                        Id = 56L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Tríceps Unilateral na Polia"
+                    },
+                    new
+                    {
+                        Id = 57L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Tríceps Francês"
+                    },
+                    new
+                    {
+                        Id = 58L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Tríceps Testa"
+                    },
+                    new
+                    {
+                        Id = 59L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Tríceps Coice"
+                    },
+                    new
+                    {
+                        Id = 60L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Tríceps Banco"
+                    },
+                    new
+                    {
+                        Id = 61L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Supino Fechado"
+                    },
+                    new
+                    {
+                        Id = 62L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Paralelas"
+                    },
+                    new
+                    {
+                        Id = 63L,
+                        IsArchived = false,
+                        MuscleGroup = "Triceps",
+                        Name = "Flexão Diamante"
+                    },
+                    new
+                    {
+                        Id = 64L,
+                        IsArchived = false,
+                        MuscleGroup = "Forearms",
+                        Name = "Rosca Punho"
+                    },
+                    new
+                    {
+                        Id = 65L,
+                        IsArchived = false,
+                        MuscleGroup = "Forearms",
+                        Name = "Rosca Punho Invertida"
+                    },
+                    new
+                    {
+                        Id = 66L,
+                        IsArchived = false,
+                        MuscleGroup = "Forearms",
+                        Name = "Rosca Inversa"
+                    },
+                    new
+                    {
+                        Id = 67L,
+                        IsArchived = false,
+                        MuscleGroup = "Forearms",
+                        Name = "Rolo de Punho"
+                    },
+                    new
+                    {
+                        Id = 68L,
+                        IsArchived = false,
+                        MuscleGroup = "Forearms",
+                        Name = "Suspensão na Barra"
+                    },
+                    new
+                    {
+                        Id = 69L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Agachamento Livre"
+                    },
+                    new
+                    {
+                        Id = 70L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Agachamento Frontal"
+                    },
+                    new
+                    {
+                        Id = 71L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Agachamento no Smith"
+                    },
+                    new
+                    {
+                        Id = 72L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Agachamento Hack"
+                    },
+                    new
+                    {
+                        Id = 73L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Agachamento Goblet"
+                    },
+                    new
+                    {
+                        Id = 74L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Agachamento Búlgaro"
+                    },
+                    new
+                    {
+                        Id = 75L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Leg Press"
+                    },
+                    new
+                    {
+                        Id = 76L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Leg Press Horizontal"
+                    },
+                    new
+                    {
+                        Id = 77L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Afundo"
+                    },
+                    new
+                    {
+                        Id = 78L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Passada"
+                    },
+                    new
+                    {
+                        Id = 79L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Subida no Banco"
+                    },
+                    new
+                    {
+                        Id = 80L,
+                        IsArchived = false,
+                        MuscleGroup = "Quadriceps",
+                        Name = "Cadeira Extensora"
+                    },
+                    new
+                    {
+                        Id = 81L,
+                        IsArchived = false,
+                        MuscleGroup = "Hamstrings",
+                        Name = "Stiff"
+                    },
+                    new
+                    {
+                        Id = 82L,
+                        IsArchived = false,
+                        MuscleGroup = "Hamstrings",
+                        Name = "Levantamento Terra Romeno"
+                    },
+                    new
+                    {
+                        Id = 83L,
+                        IsArchived = false,
+                        MuscleGroup = "Hamstrings",
+                        Name = "Mesa Flexora"
+                    },
+                    new
+                    {
+                        Id = 84L,
+                        IsArchived = false,
+                        MuscleGroup = "Hamstrings",
+                        Name = "Cadeira Flexora"
+                    },
+                    new
+                    {
+                        Id = 85L,
+                        IsArchived = false,
+                        MuscleGroup = "Hamstrings",
+                        Name = "Flexora em Pé"
+                    },
+                    new
+                    {
+                        Id = 86L,
+                        IsArchived = false,
+                        MuscleGroup = "Hamstrings",
+                        Name = "Flexão Nórdica"
+                    },
+                    new
+                    {
+                        Id = 87L,
+                        IsArchived = false,
+                        MuscleGroup = "Hamstrings",
+                        Name = "Good Morning"
+                    },
+                    new
+                    {
+                        Id = 88L,
+                        IsArchived = false,
+                        MuscleGroup = "Glutes",
+                        Name = "Elevação Pélvica"
+                    },
+                    new
+                    {
+                        Id = 89L,
+                        IsArchived = false,
+                        MuscleGroup = "Glutes",
+                        Name = "Elevação Pélvica na Máquina"
+                    },
+                    new
+                    {
+                        Id = 90L,
+                        IsArchived = false,
+                        MuscleGroup = "Glutes",
+                        Name = "Extensão de Quadril na Polia"
+                    },
+                    new
+                    {
+                        Id = 91L,
+                        IsArchived = false,
+                        MuscleGroup = "Glutes",
+                        Name = "Glúteo Quatro Apoios"
+                    },
+                    new
+                    {
+                        Id = 92L,
+                        IsArchived = false,
+                        MuscleGroup = "Glutes",
+                        Name = "Cadeira Abdutora"
+                    },
+                    new
+                    {
+                        Id = 93L,
+                        IsArchived = false,
+                        MuscleGroup = "Glutes",
+                        Name = "Agachamento Sumô"
+                    },
+                    new
+                    {
+                        Id = 94L,
+                        IsArchived = false,
+                        MuscleGroup = "Glutes",
+                        Name = "Levantamento Terra Sumô"
+                    },
+                    new
+                    {
+                        Id = 95L,
+                        IsArchived = false,
+                        MuscleGroup = "Adductors",
+                        Name = "Cadeira Adutora"
+                    },
+                    new
+                    {
+                        Id = 96L,
+                        IsArchived = false,
+                        MuscleGroup = "Calves",
+                        Name = "Panturrilha em Pé na Máquina"
+                    },
+                    new
+                    {
+                        Id = 97L,
+                        IsArchived = false,
+                        MuscleGroup = "Calves",
+                        Name = "Panturrilha no Leg Press"
+                    },
+                    new
+                    {
+                        Id = 98L,
+                        IsArchived = false,
+                        MuscleGroup = "Calves",
+                        Name = "Panturrilha Sentado na Máquina"
+                    },
+                    new
+                    {
+                        Id = 99L,
+                        IsArchived = false,
+                        MuscleGroup = "Calves",
+                        Name = "Panturrilha em Pé com Barra"
+                    },
+                    new
+                    {
+                        Id = 100L,
+                        IsArchived = false,
+                        MuscleGroup = "Calves",
+                        Name = "Panturrilha Unilateral com Halter"
+                    },
+                    new
+                    {
+                        Id = 101L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal Reto"
+                    },
+                    new
+                    {
+                        Id = 102L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal na Polia"
+                    },
+                    new
+                    {
+                        Id = 103L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal na Máquina"
+                    },
+                    new
+                    {
+                        Id = 104L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal Infra nas Paralelas"
+                    },
+                    new
+                    {
+                        Id = 105L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal Infra no Solo"
+                    },
+                    new
+                    {
+                        Id = 106L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Elevação de Pernas na Barra Fixa"
+                    },
+                    new
+                    {
+                        Id = 107L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal Oblíquo"
+                    },
+                    new
+                    {
+                        Id = 108L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal Cruzado"
+                    },
+                    new
+                    {
+                        Id = 109L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal Declinado"
+                    },
+                    new
+                    {
+                        Id = 110L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal Remador"
+                    },
+                    new
+                    {
+                        Id = 111L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal Tesoura"
+                    },
+                    new
+                    {
+                        Id = 112L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Abdominal Bicicleta"
+                    },
+                    new
+                    {
+                        Id = 113L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Prancha Abdominal"
+                    },
+                    new
+                    {
+                        Id = 114L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Prancha Lateral"
+                    },
+                    new
+                    {
+                        Id = 115L,
+                        IsArchived = false,
+                        MuscleGroup = "Abs",
+                        Name = "Roda Abdominal"
+                    },
+                    new
+                    {
+                        Id = 116L,
+                        IsArchived = false,
+                        MuscleGroup = "FullBody",
+                        Name = "Burpee"
+                    },
+                    new
+                    {
+                        Id = 117L,
+                        IsArchived = false,
+                        MuscleGroup = "FullBody",
+                        Name = "Kettlebell Swing"
+                    },
+                    new
+                    {
+                        Id = 118L,
+                        IsArchived = false,
+                        MuscleGroup = "FullBody",
+                        Name = "Thruster"
+                    },
+                    new
+                    {
+                        Id = 119L,
+                        IsArchived = false,
+                        MuscleGroup = "FullBody",
+                        Name = "Caminhada do Fazendeiro"
                     });
             });
 
