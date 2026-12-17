@@ -37,6 +37,8 @@ namespace ProjetoAcademiaAPI.Application
 
             //Dashboard
             services.AddScoped<GetWeeklyDashboardUseCase>();
+            services.AddScoped<GetAllExercisesProgressUseCase>();
+            services.AddScoped<GetExerciseProgressUseCase>();
 
             //Exercise
             services.AddScoped<ArchiveExerciseUseCase>();

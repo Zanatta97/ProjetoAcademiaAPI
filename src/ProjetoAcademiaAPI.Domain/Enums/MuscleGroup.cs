@@ -17,6 +17,8 @@ namespace ProjetoAcademiaAPI.Domain.Enums
         Glutes,
         Calves,
         Abs,
-        FullBody
+        FullBody,
+        Trapezius,
+        Adductors
     }
 }
