@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217140937_ExercisesSeed";
+    public override string LastMigrationId => "20261223141428_AddWeightTypeAndObservations";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1383,6 +1383,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("bit")
                     .HasColumnName("is_personal_record");
 
+                b.Property<string>("Observations")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)")
+                    .HasColumnName("observations");
+
                 b.Property<int>("Order")
                     .HasColumnType("int")
                     .HasColumnName("order");
@@ -1405,10 +1410,21 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uniqueidentifier")
                     .HasColumnName("user_id");
 
-                b.Property<decimal>("WeightKg")
+                b.Property<decimal>("Weight")
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)")
+                    .HasColumnName("weight");
+
+                b.Property<decimal?>("WeightKg")
                     .HasPrecision(6, 2)
                     .HasColumnType("decimal(6,2)")
                     .HasColumnName("weight_kg");
+
+                b.Property<string>("WeightType")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)")
+                    .HasColumnName("weight_type");
 
                 b.Property<long>("WorkoutSessionId")
                     .HasColumnType("bigint")

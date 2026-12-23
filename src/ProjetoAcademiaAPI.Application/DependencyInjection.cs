@@ -66,6 +66,7 @@ namespace ProjetoAcademiaAPI.Application
             services.AddScoped<ListWorkoutsUseCase>();
             services.AddScoped<UnarchiveWorkoutUseCase>();
             services.AddScoped<UpdateWorkoutUseCase>();
+            services.AddScoped<GetLastPerformanceUseCase>();
 
             //WorkoutSession
             services.AddScoped<CreateWorkoutSessionUseCase>();

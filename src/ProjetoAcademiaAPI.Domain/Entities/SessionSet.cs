@@ -13,17 +13,22 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         public long ExerciseId { get; private set; }
         public long? PlannedSetId { get; private set; }
         public int Order { get; private set; }
-        public SetType SetType { get; private set; } 
-        public decimal WeightKg { get; private set; }
+        public SetType SetType { get; private set; }
+        public decimal Weight { get; private set; }
+        public WeightType WeightType { get; private set; }
+        public decimal? WeightKg { get; private set; }
         public int Reps { get; private set; }
         public DateTimeOffset CompletedAt { get; private set; }
         public bool IsPersonalRecord { get; private set; }
-        
+        public string? Observations { get; private set; }
+
+        public decimal ComparableLoad => WeightKg ?? Weight;
+
         private SessionSet() { }
 
         internal SessionSet(Guid userId, long workoutSessionId, long exerciseId,
-                            long? plannedSetId, int order, SetType setType, decimal weightKg, 
-                            int reps, DateTimeOffset completedAt)
+                            long? plannedSetId, int order, SetType setType, decimal weight, WeightType weightType,
+                            int reps, DateTimeOffset completedAt, string? observations)
         {
             UserId = userId;
             WorkoutSessionId = workoutSessionId;
@@ -31,9 +36,12 @@ namespace ProjetoAcademiaAPI.Domain.Entities
             PlannedSetId = plannedSetId;
             Order = order;
             SetType = setType;
-            WeightKg = weightKg;
+            Weight = weight;
+            WeightType = weightType;
+            WeightKg = weightType.ConvertToKg(weight);
             Reps = reps;
             CompletedAt = completedAt;
+            Observations = observations;
         }
 
         public void MarkAsPersonalRecord()

@@ -13,10 +13,10 @@ namespace ProjetoAcademiaAPI.Application.Features.PersonalRecords
     /// as propriedades como <c>public { get; init; }</c> e o construtor.
     /// </remarks>
     /// <param name="ExerciseId">Identificador do exercício.</param>
-    /// <param name="WeightKg">Carga da melhor série, em kg.</param>
+    /// <param name="Load">Carga da melhor série, em kg.</param>
     /// <param name="Reps">Repetições da melhor série.</param>
     public sealed record ExerciseBest(
         long ExerciseId,
-        decimal WeightKg,
+        decimal Load,
         int Reps);
 }

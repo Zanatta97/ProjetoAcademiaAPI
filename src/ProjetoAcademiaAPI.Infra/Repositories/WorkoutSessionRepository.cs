@@ -62,27 +62,34 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
         /// <param name="exercisesIds">Os identificadores dos exercícios para os quais buscar as melhores séries.</param>
         /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
         /// <returns>Apenas as melhores séries de cada exercício, entre as séries do tipo Working ou Drop.</returns>
-        public async Task<IReadOnlyDictionary<long, ExerciseBest>> GetBestSetsAsync(IEnumerable<long> exercisesIds, CancellationToken ct)
+        public async Task<IReadOnlyDictionary<LoadKey, ExerciseBest>> GetBestSetsAsync(IEnumerable<long> exercisesIds, CancellationToken ct)
         {
             var ids = exercisesIds.Distinct().ToList();
 
             if (ids.Count == 0)
             {
-                return new Dictionary<long, ExerciseBest>();
+                return new Dictionary<LoadKey, ExerciseBest>();
             }
 
             var bests = await _context.Set<SessionSet>()
                 .AsNoTracking()
                 .Where(s => ids.Contains(s.ExerciseId) && (s.SetType == SetType.Working || s.SetType == SetType.Drop))
-                .GroupBy(s => s.ExerciseId)
+                .GroupBy(s => new { s.ExerciseId, s.WeightType })
                 .Select(g => g
-                    .OrderByDescending(s => s.WeightKg)
+                    .OrderByDescending(s => s.Weight)
                     .ThenByDescending(s => s.Reps)
-                    .Select(s => new {s.ExerciseId, s.WeightKg, s.Reps})
                     .First())
                 .ToListAsync(ct);
 
-            return bests.ToDictionary(b => b.ExerciseId, b => new ExerciseBest(b.ExerciseId,b.WeightKg, b.Reps));
+            // O banco traz a melhor por unidade; aqui kg e lb se juntam.
+            return bests
+                .GroupBy(LoadKey.From)
+                .ToDictionary(
+                    g => g.Key,
+                    g => g.OrderByDescending(s => s.ComparableLoad)
+                          .ThenByDescending(s => s.Reps)
+                          .Select(s => new ExerciseBest(s.ExerciseId, s.ComparableLoad, s.Reps))
+                          .First());
         }
 
         /// <summary>
@@ -174,14 +181,55 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
             }
 
             return await query
-                .GroupBy(s => new { s.ExerciseId, s.WorkoutSessionId })
+                .GroupBy(s => new { s.ExerciseId, s.WorkoutSessionId, s.WeightType })
                 .Select(g => g
-                    .OrderByDescending(s => s.WeightKg)
+                    .OrderByDescending(s => s.Weight)
                     .ThenByDescending(s => s.Reps)
                     .ThenByDescending(s => s.Id)
                     .First())
                 .OrderBy(s => s.CompletedAt)
                 .ToListAsync(ct);
+        }
+
+        /// <summary>
+        /// Para cada exercício, as séries da última sessão deste treino em que ele apareceu.
+        /// </summary>
+        /// <param name="workoutId">O identificador do treino.</param>
+        /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
+        public async Task<IReadOnlyList<SessionSet>> ListLastSetsByWorkoutAsync(long workoutId, CancellationToken ct)
+        {
+            // Ponto de partida: só as sessões deste treino.
+            // Não vai ao banco ainda; é um pedaço de consulta reaproveitado duas vezes abaixo.
+            var sessions = _context.Set<WorkoutSession>().Where(s => s.WorkoutId == workoutId);
+
+            var query =
+                // Percorre cada série realizada (o filtro global já limita ao usuário logado).
+                from set in _context.Set<SessionSet>()
+
+                // Junta a série com a sessão dela, para ter acesso ao StartedAt.
+                // Como "sessions" só tem este treino, séries de outros treinos caem fora aqui.
+                join session in sessions on set.WorkoutSessionId equals session.Id
+
+                // Mantém a série só se NÃO existir (!Any) outra sessão "later" deste treino que...
+                where !sessions.Any(later =>
+
+                    // ...tenha começado depois da sessão desta série...
+                    (later.StartedAt > session.StartedAt
+
+                        // ...ou, se começaram no mesmo instante, tenha Id maior (desempate)...
+                        || (later.StartedAt == session.StartedAt && later.Id > session.Id))
+
+                    // ...E que também tenha alguma série deste mesmo exercício.
+                    && later.Sets.Any(x => x.ExerciseId == set.ExerciseId))
+
+                // Agrupa visualmente por exercício e, dentro dele, na ordem de execução.
+                orderby set.ExerciseId, set.Order
+
+                // Devolve a série inteira; a sessão só serviu para comparar as datas.
+                select set;
+
+            // Só aqui a consulta vira SQL e é executada.
+            return await query.AsNoTracking().ToListAsync(ct);
         }
     }
 }

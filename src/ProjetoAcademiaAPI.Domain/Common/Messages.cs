@@ -37,6 +37,7 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string ValidationWorkoutNameLenght = "O nome do treino deve ter no máximo 100 caracteres.";
         public const string ValidationWorkoutExercisesEmpty = "Adicione ao menos 1 exercício ao treino.";
         public const string ValidationWorkoutDaysOfWeekInvalid = "Dias da Semana definidos inválidos.";
+        public const string WorkoutNotFound = "Treino não encontrado.";
         #endregion
 
         #region WorkoutExercise
@@ -95,6 +96,8 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string ValidationSessionSetRepsZero = "O número de repetições deve ser maior que 0.";
         public const string ValidationSessionSetCompletedAtEmpty = "A data de conclusão da série é obrigatória.";
         public const string ValidationSessionSetCompletedAtOutsideSession = "A série precisa ter sido concluída entre o início e o término do treino.";
+        public const string ValidationSessionSetWeightEmpty = "Informe o peso da série.";
+        public const string ValidationSessionSetWeightTypeInvalid = "Tipo de peso definido inválido.";
         #endregion
 
         #region CardioSession

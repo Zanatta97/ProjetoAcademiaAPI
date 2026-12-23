@@ -8,24 +8,26 @@ namespace ProjetoAcademiaAPI.Application.Features.PersonalRecords
 {
     public static class PersonalRecordCalculator
     {
-        public static void Apply(WorkoutSession session, IReadOnlyDictionary<long, ExerciseBest> history)
+        public static void Apply(WorkoutSession session, IReadOnlyDictionary<LoadKey, ExerciseBest> history)
         {
             var bests = history.ToDictionary(kv => kv.Key, kv => kv.Value);
 
             foreach (var set in session.Sets.Where(s => s.SetType.CountAsVolume()))
             {
-                if (!bests.TryGetValue(set.ExerciseId, out var best))
+
+                var key = LoadKey.From(set);
+                var current = new ExerciseBest(set.ExerciseId, set.ComparableLoad, set.Reps);
+
+                if (!bests.TryGetValue(key, out var best))
                 {
-                    bests[set.ExerciseId] = new ExerciseBest(set.ExerciseId, set.WeightKg, set.Reps);
+                    bests[key] = current;
                     continue;
                 }
 
-                var isRecord = set.WeightKg > best.WeightKg || (set.WeightKg == best.WeightKg && set.Reps > best.Reps);
-
-                if (isRecord)
+                if (current.Load > best.Load || (current.Load == best.Load && current.Reps > best.Reps))
                 {
                     set.MarkAsPersonalRecord();
-                    bests[set.ExerciseId] = new ExerciseBest(set.ExerciseId, set.WeightKg, set.Reps);
+                    bests[key] = current;
                 }
 
             }

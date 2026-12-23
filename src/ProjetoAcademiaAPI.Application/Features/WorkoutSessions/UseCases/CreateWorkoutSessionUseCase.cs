@@ -49,9 +49,11 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.UseCases
                     set.ExerciseId,
                     set.PlannedSetId,
                     set.SetType,
-                    set.WeightKg,
+                    set.Weight!.Value,
+                    set.WeightType!.Value,
                     set.Reps,
-                    set.CompletedAt);
+                    set.CompletedAt,
+                    set.Observations);
             }
 
             //Recorde pessoal: busca o melhor do histórico de séries para cada exercício e tipo de série, e atualiza o recorde pessoal do cliente.

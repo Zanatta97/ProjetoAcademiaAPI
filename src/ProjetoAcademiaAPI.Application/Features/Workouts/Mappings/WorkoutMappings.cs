@@ -27,6 +27,7 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.Mappings
             item.Exercise.Name,
             item.Order,
             item.RestSeconds,
+            item.Observations,
             [.. item.PlannedSets.OrderBy(s => s.Order).Select(s => s.ToResponse())]);
 
         public static PlannedSetResponse ToResponse(this PlannedSet set) => new(

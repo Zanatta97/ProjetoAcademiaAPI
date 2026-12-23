@@ -116,6 +116,8 @@ namespace ProjetoAcademiaAPI.Infra.Context
             builder.Properties<SetType>().HaveConversion<string>().HaveMaxLength(20);
             builder.Properties<MuscleGroup>().HaveConversion<string>().HaveMaxLength(30);
             builder.Properties<DaysOfWeek>().HaveConversion<string>().HaveMaxLength(100);
+
+            builder.Properties<WeightType>().HaveConversion<string>().HaveMaxLength(20);
         }
 
         // A Application não enxerga EF Core, então a violação de índice único sai daqui como uma

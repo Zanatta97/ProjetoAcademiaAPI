@@ -30,9 +30,12 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Mappings
                 sessionSet.PlannedSetId,
                 sessionSet.Order,
                 sessionSet.SetType,
+                sessionSet.Weight,
+                sessionSet.WeightType,
                 sessionSet.WeightKg,
                 sessionSet.Reps,
                 sessionSet.CompletedAt,
+                sessionSet.Observations,
                 sessionSet.IsPersonalRecord
             );
         }

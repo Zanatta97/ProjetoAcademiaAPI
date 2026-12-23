@@ -101,5 +101,17 @@ namespace ProjetoAcademiaAPI.Api.Controllers
         {
             return await useCase.ExecuteAsync(id, ct);
         }
+
+        // WorkoutsController
+        /// <summary>Retorna, por exercício, as séries da última vez em que ele foi feito neste treino.</summary>
+        [HttpGet("{id:long}/last-performance")]
+        [ProducesResponseType<IEnumerable<LastPerformanceResponse>>(StatusCodes.Status200OK)]
+        [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<IEnumerable<LastPerformanceResponse>>> GetLastPerformance(
+            long id, [FromServices] GetLastPerformanceUseCase useCase, CancellationToken ct)
+        {
+            var response = await useCase.ExecuteAsync(id, ct);
+            return response.ToList();
+        }
     }
 }

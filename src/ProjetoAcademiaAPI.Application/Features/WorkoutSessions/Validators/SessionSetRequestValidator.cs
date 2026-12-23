@@ -20,14 +20,22 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Validators
             RuleFor(s => s.SetType)
                 .IsInEnum().WithMessage(Messages.ValidationPlannedSetTypeInvalid);
 
-            RuleFor(s => s.WeightKg)
+            RuleFor(s => s.Weight)
+                .NotNull().WithMessage(Messages.ValidationSessionSetWeightEmpty)
                 .GreaterThanOrEqualTo(0).WithMessage(Messages.ValidationSessionSetWeightNegative);
+
+            RuleFor(s => s.WeightType)
+                .NotNull().WithMessage(Messages.ValidationSessionSetWeightTypeInvalid)
+                .IsInEnum().WithMessage(Messages.ValidationSessionSetWeightTypeInvalid);
 
             RuleFor(s => s.Reps)
                 .GreaterThan(0).WithMessage(Messages.ValidationSessionSetRepsZero);
 
             RuleFor(s => s.CompletedAt)
                 .NotEmpty().WithMessage(Messages.ValidationSessionSetCompletedAtEmpty);
+
+            RuleFor(s => s.Observations)
+                .MaximumLength(FieldLenghts.Observations).WithMessage(Messages.ValidationObservationsTooLong);
         }
     }
 }
