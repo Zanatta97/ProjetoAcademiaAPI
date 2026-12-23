@@ -46,12 +46,18 @@ namespace ProjetoAcademiaAPI.UnitTests.Domain
         }
 
         // A coluna query_string também tem MaxUrlLength.
-        [Fact(Skip = "Bug: a query string não é truncada e estoura a coluna query_string")]
+        [Fact]
         public void Create_ShouldTruncateQueryStringToColumnSize()
         {
             var log = Create(queryString: "?" + new string('x', 5_000));
 
             log.QueryString.Should().HaveLength(ApiLog.MaxUrlLength);
+        }
+
+        [Fact]
+        public void Create_ShouldKeepQueryStringNull_WhenItIsNotCaptured()
+        {
+            Create(queryString: null).QueryString.Should().BeNull();
         }
     }
 }

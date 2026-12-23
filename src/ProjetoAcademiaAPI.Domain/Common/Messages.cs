@@ -41,10 +41,13 @@ namespace ProjetoAcademiaAPI.Domain.Common
         #endregion
 
         #region WorkoutExercise
+        public const string ValidationWorkoutExerciseNull = "O exercício informado não pode ser nulo.";
+        public const string ValidationWorkoutExercisePlannedSetsNull = "Informe as séries planejadas do exercício.";
         public const string ValidationWorkoutExerciseRestZero = "O tempo de descanso deve ser maior que 0.";
         #endregion
 
         #region PlannedSet
+        public const string ValidationPlannedSetNull = "A série planejada informada não pode ser nula.";
         public const string ValidationPlannedSetsQuantityZero = "A quantidade de séries deve ser maior que 0.";
         public const string ValidationPlannedSetsRepsTargetMinZero = "O alvo de repetições mínimas deve ser maior que 0.";
         public const string ValidationPlannedSetsRepsTargetMaxRange = "O número de repetições máximas deve ser maior que o de repetições mínimas.";
@@ -67,6 +70,7 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string ValidationWeightEntryDateEmpty = "A data da pesagem não pode ser vazia.";
         public const string ValidationWeightEntryDateFuture = "A data da pesagem não pode ser no futuro.";
         public const string ValidationWeightEntryWeightInvalid = "Valor informado no peso inválido.";
+        public const string ValidationWeightEntryWeightDecimals = "O peso deve ter no máximo 2 casas decimais.";
         #endregion
 
         #region Exercise
@@ -128,9 +132,40 @@ namespace ProjetoAcademiaAPI.Domain.Common
         public const string ValidationApiLogPathTooLong = "O caminho deve ter no máximo {MaxLength} caracteres.";
         #endregion
 
-        public const string IncludeArchivedExercisesCannotBeEmpty = "Informe se deseja incluir exercícios arquivados ou não.";
-
         #endregion FeaturesValidations
+
+        #region Request
+        public const string RequestBodyEmpty = "O corpo da requisição não pode ser vazio.";
+        public const string RequestValueInvalid = "O valor informado é inválido, está ausente ou o JSON está mal formatado.";
+        public const string RequestValueRequired = "O valor é obrigatório.";
+        public const string RequestValueMustBeNumber = "O valor deve ser um número.";
+        public static string RequestValueNotAccepted(string value) => $"O valor '{value}' é inválido.";
+        #endregion
+
+        #region Identity
+        public const string IdentityDefaultError = "Ocorreu um erro desconhecido.";
+        public const string IdentityConcurrencyFailure = "O registro foi alterado por outra operação. Tente novamente.";
+        public const string IdentityPasswordMismatch = "Senha incorreta.";
+        public const string IdentityInvalidToken = "Código inválido ou expirado.";
+        public const string IdentityRecoveryCodeRedemptionFailed = "Não foi possível usar o código de recuperação.";
+        public const string IdentityLoginAlreadyAssociated = "Já existe um usuário com este login.";
+        public static string IdentityInvalidUserName(string? userName) => $"O nome de usuário '{userName}' é inválido.";
+        public static string IdentityInvalidEmail(string? email) => $"O e-mail '{email}' é inválido.";
+        public static string IdentityDuplicateUserName(string userName) => $"O nome de usuário '{userName}' já está em uso.";
+        public static string IdentityDuplicateEmail(string email) => $"O e-mail '{email}' já está em uso.";
+        public static string IdentityInvalidRoleName(string? role) => $"O nome de perfil de acesso '{role}' é inválido.";
+        public static string IdentityDuplicateRoleName(string role) => $"O perfil de acesso '{role}' já existe.";
+        public const string IdentityUserAlreadyHasPassword = "O usuário já tem uma senha definida.";
+        public const string IdentityUserLockoutNotEnabled = "O bloqueio não está habilitado para este usuário.";
+        public static string IdentityUserAlreadyInRole(string role) => $"O usuário já tem o perfil de acesso '{role}'.";
+        public static string IdentityUserNotInRole(string role) => $"O usuário não tem o perfil de acesso '{role}'.";
+        public static string IdentityPasswordTooShort(int length) => $"A senha deve ter no mínimo {length} caracteres.";
+        public static string IdentityPasswordRequiresUniqueChars(int uniqueChars) => $"A senha deve ter no mínimo {uniqueChars} caracteres diferentes.";
+        public const string IdentityPasswordRequiresNonAlphanumeric = "A senha deve ter ao menos um caractere especial.";
+        public const string IdentityPasswordRequiresDigit = "A senha deve ter ao menos um número.";
+        public const string IdentityPasswordRequiresLower = "A senha deve ter ao menos uma letra minúscula.";
+        public const string IdentityPasswordRequiresUpper = "A senha deve ter ao menos uma letra maiúscula.";
+        #endregion
 
     }
 }

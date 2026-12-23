@@ -1,11 +1,13 @@
 ﻿using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 using Microsoft.Extensions.Options;
 using ProjetoAcademiaAPI.Api.Errors;
 using ProjetoAcademiaAPI.Api.Logging;
 using ProjetoAcademiaAPI.Api.Services;
 using ProjetoAcademiaAPI.Application.Interfaces;
+using ProjetoAcademiaAPI.Domain.Common;
 using ProjetoAcademiaAPI.Infra.Context;
 using ProjetoAcademiaAPI.Infra.Identity;
 using System.Text.Json.Serialization;
@@ -63,7 +65,12 @@ namespace ProjetoAcademiaAPI.Api.Configuration
         private static void AddApiWeb(this IServiceCollection services)
         {
             //Adiciona os controllers da API e configura o serializador JSON para converter enums em strings
-            services.AddControllers()
+            services.AddControllers(options =>
+                {
+                    // Campo obrigatório ausente chega nulo ao validator, que responde com a mensagem dele.
+                    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+                    SetBindingMessages(options.ModelBindingMessageProvider);
+                })
                 .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
             // O OpenAPI lê as opções de JSON daqui, não do AddControllers.
@@ -72,13 +79,52 @@ namespace ProjetoAcademiaAPI.Api.Configuration
                 options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
             //Adiciona o middleware de tratamento de exceções e personaliza os detalhes do problema para incluir o traceId
-            services.AddProblemDetails(options => options.CustomizeProblemDetails = 
-                context => context.ProblemDetails.Extensions["traceId"] = context.HttpContext.GetTraceId());
+            services.AddProblemDetails(options => options.CustomizeProblemDetails = CustomizeProblemDetails);
 
             services.AddExceptionHandler<GlobalExceptionHandler>();
 
             //Adiciona a documentação da API usando OpenAPI/Swagger
             services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
+        }
+
+        /// <summary>
+        /// Traduz as mensagens do model binding (rota, query string e corpo vazio).
+        /// </summary>
+        /// <param name="messages">O provedor de mensagens do model binding.</param>
+        private static void SetBindingMessages(DefaultModelBindingMessageProvider messages)
+        {
+            messages.SetMissingRequestBodyRequiredValueAccessor(() => Messages.RequestBodyEmpty);
+            messages.SetMissingBindRequiredValueAccessor(_ => Messages.RequestValueRequired);
+            messages.SetMissingKeyOrValueAccessor(() => Messages.RequestValueRequired);
+            messages.SetValueMustNotBeNullAccessor(_ => Messages.RequestValueRequired);
+            messages.SetValueIsInvalidAccessor(Messages.RequestValueNotAccepted);
+            messages.SetAttemptedValueIsInvalidAccessor((value, _) => Messages.RequestValueNotAccepted(value));
+            messages.SetNonPropertyAttemptedValueIsInvalidAccessor(Messages.RequestValueNotAccepted);
+            messages.SetUnknownValueIsInvalidAccessor(_ => Messages.RequestValueInvalid);
+            messages.SetNonPropertyUnknownValueIsInvalidAccessor(() => Messages.RequestValueInvalid);
+            messages.SetValueMustBeANumberAccessor(_ => Messages.RequestValueMustBeNumber);
+            messages.SetNonPropertyValueMustBeANumberAccessor(() => Messages.RequestValueMustBeNumber);
+        }
+
+        /// <summary>
+        /// Inclui o traceId em toda resposta de erro e padroniza as de validação, venham do MVC ou do Identity.
+        /// </summary>
+        /// <param name="context">O contexto da resposta de erro.</param>
+        private static void CustomizeProblemDetails(ProblemDetailsContext context)
+        {
+            context.ProblemDetails.Extensions["traceId"] = context.HttpContext.GetTraceId();
+
+            // O GlobalExceptionHandler usa o tipo de validação em todos os erros: só tem campo inválido
+            // quem traz algo em Errors.
+            if (context.ProblemDetails is not HttpValidationProblemDetails { Errors.Count: > 0 } validation)
+                return;
+
+            validation.Title = "Dados inválidos";
+
+            // Chave começada em $ é o caminho de um erro de leitura do JSON. A mensagem original é em
+            // inglês e expõe o nome dos tipos do .NET.
+            foreach (var path in validation.Errors.Keys.Where(k => k.StartsWith('$')).ToArray())
+                validation.Errors[path] = [Messages.RequestValueInvalid];
         }
 
         /// <summary>
@@ -140,7 +186,8 @@ namespace ProjetoAcademiaAPI.Api.Configuration
             })
             .AddRoles<IdentityRole<Guid>>() // Adiciona suporte para funções de identidade
             .AddEntityFrameworkStores<AppDbContext>() // Adiciona o armazenamento do Entity Framework para usuários e funções
-            .AddUserManager<AppUserManager>(); // Adiciona o gerenciador de usuários personalizado
+            .AddUserManager<AppUserManager>() // Adiciona o gerenciador de usuários personalizado
+            .AddErrorDescriber<AppIdentityErrorDescriber>(); // Descreve os erros do Identity em português
 
             // Configura as opções de expiração de token portador e token de atualização
             services.Configure<BearerTokenOptions>(IdentityConstants.BearerScheme, options =>

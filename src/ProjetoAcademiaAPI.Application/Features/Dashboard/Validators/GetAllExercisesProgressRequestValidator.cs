@@ -12,10 +12,6 @@ namespace ProjetoAcademiaAPI.Application.Features.Dashboard.Validators
     {
         public GetAllExerciseProgressRequestValidator()
         {
-            RuleFor(x => x.IncludeArchivedExercises)
-                .NotEmpty()
-                .WithMessage(Messages.IncludeArchivedExercisesCannotBeEmpty);
-
             RuleFor(x => x.EndDate)
                 .GreaterThanOrEqualTo(x => x.StartDate)
                 .WithMessage(Messages.StartTimeCannotBeAfterEndTime);

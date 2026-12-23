@@ -102,7 +102,7 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             Assert.Single(PointsOf(await client.Http.GetJsonAsync(ExerciseUrl(client.ExerciseId))));
         }
 
-        [Fact(Skip = "Bug: NotEmpty em bool recusa includeArchivedExercises=false com 400")]
+        [Fact]
         public async Task Progress_ShouldHideArchivedExercise_WhenNotRequested()
         {
             var client = await CreateUserWithArchivedExerciseAsync();

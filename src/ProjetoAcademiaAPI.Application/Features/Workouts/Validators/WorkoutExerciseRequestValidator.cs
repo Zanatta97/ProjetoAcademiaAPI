@@ -20,7 +20,12 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.Validators
                     .MaximumLength(FieldLenghts.Observations)
                     .WithMessage(Messages.ValidationObservationsTooLong);
 
-            RuleForEach(e => e.PlannedSets).SetValidator(new PlannedSetRequestValidator());
+            RuleFor(e => e.PlannedSets)
+                .NotNull().WithMessage(Messages.ValidationWorkoutExercisePlannedSetsNull);
+
+            RuleForEach(e => e.PlannedSets)
+                .NotNull().WithMessage(Messages.ValidationPlannedSetNull)
+                .SetValidator(new PlannedSetRequestValidator());
         }
     }
 }

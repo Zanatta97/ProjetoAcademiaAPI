@@ -32,7 +32,7 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/profile")).StatusCode);
         }
 
-        [Fact(Skip = "Bug: a API lê RateLimit:Auth, mas appsettings e Planejamento usam RateLimiting:Auth")]
+        [Fact]
         public async Task Auth_ShouldUseLimitFromDocumentedSection()
         {
             await using var factory = fixture.CreateFactory(ApiFactory.AuthLimit(Limit, "RateLimiting:Auth"));
