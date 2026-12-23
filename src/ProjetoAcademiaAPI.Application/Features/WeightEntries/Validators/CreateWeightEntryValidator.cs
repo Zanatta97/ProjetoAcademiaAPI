@@ -13,12 +13,16 @@ namespace ProjetoAcademiaAPI.Application.Features.WeightEntries.Validators
         {
             RuleFor(x => x.Weight)
                 .GreaterThan(0).WithMessage(Messages.ValidationWeightEntryWeightInvalid)
-                .LessThanOrEqualTo(500).WithMessage(Messages.ValidationWeightEntryWeightInvalid);
+                .LessThanOrEqualTo(500).WithMessage(Messages.ValidationWeightEntryWeightInvalid)
+                .Must(HaveAtMostTwoDecimals).WithMessage(Messages.ValidationWeightEntryWeightDecimals);
 
             RuleFor(x => x.EntryDate)
                 .NotEmpty().WithMessage(Messages.ValidationWeightEntryDateEmpty)
                 .LessThanOrEqualTo(DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1)))
                 .WithMessage(Messages.ValidationWeightEntryDateFuture);
         }
+
+        //Compara o valor, e não a escala: zeros à direita (80,000) são válidos.
+        private static bool HaveAtMostTwoDecimals(decimal weight) => decimal.Round(weight, 2) == weight;
     }
 }

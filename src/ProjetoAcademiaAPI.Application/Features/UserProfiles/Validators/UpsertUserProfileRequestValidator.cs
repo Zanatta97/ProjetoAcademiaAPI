@@ -30,6 +30,7 @@ namespace ProjetoAcademiaAPI.Application.Features.UserProfiles.Validators
                 .WithMessage(Messages.DefaultRestTimeSecondsCannotBeNegative);
 
             RuleFor(x => x.TimeZone)
+                .Cascade(CascadeMode.Stop)
                 .NotEmpty()
                 .WithMessage(Messages.TimeZoneCannotBeNullOrEmpty)
                 .Must(tz => TimeZoneInfo.TryFindSystemTimeZoneById(tz, out _))
