@@ -118,6 +118,37 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             Assert.Empty(await ListNamesAsync(other));
         }
 
+        [Fact]
+        public async Task ExerciseObservations_ShouldBeSavedAndReplacedByUpdate()
+        {
+            var client = await fixture.CreateUserClientAsync();
+            var longest = new string('a', 500);
+            var url = $"{Url}/{(await client.PostJsonAsync(Url, Workout("Treino",
+                ExerciseWithObservations(1, longest), ExerciseWithObservations(2, null)))).Id()}";
+
+            var created = ExercisesOf(await client.GetJsonAsync(url));
+            Assert.Equal([longest, null], created.Select(e => e.Text("observations")));
+
+            await client.PutJsonAsync(url, Workout("Treino", ExerciseWithObservations(1, "Banco no 3"), Exercise(2)));
+            Assert.Equal(["Banco no 3", null], ExercisesOf(await client.GetJsonAsync(url)).Select(e => e.Text("observations")));
+
+            // O PUT substitui a ficha: corpo sem o campo apaga o que havia.
+            await client.PutJsonAsync(url, Workout("Treino", Exercise(1), Exercise(2)));
+            Assert.All(ExercisesOf(await client.GetJsonAsync(url)), e => Assert.True(e.IsNull("observations")));
+        }
+
+        [Fact]
+        public async Task ExerciseObservations_ShouldBeRejected_WhenTooLong()
+        {
+            var client = await fixture.CreateUserClientAsync();
+
+            var problem = await client.PostJsonAsync(Url,
+                Workout("Treino", ExerciseWithObservations(1, new string('a', 501))), HttpStatusCode.BadRequest);
+
+            Assert.Equal(["As observações devem ter no máximo 500 caracteres."], problem.ErrorsOf("Exercises[0].Observations"));
+            Assert.Empty(await ListNamesAsync(client));
+        }
+
         [Fact(Skip = "Bug: item nulo em exercises ou plannedSets causa NullReferenceException e responde 500")]
         public async Task Create_ShouldReturn400_WhenListHasNullItem()
         {

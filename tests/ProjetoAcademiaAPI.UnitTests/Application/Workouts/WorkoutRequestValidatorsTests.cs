@@ -107,6 +107,18 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.Workouts
             _validator.Validate(WorkoutTestBuilder.NewExerciseRequest(restSeconds: restSeconds))
                 .ShouldOnlyFailWith("RestSeconds", Messages.ValidationWorkoutExerciseRestZero);
         }
+
+        [Fact]
+        public void Validate_ShouldLimitObservations()
+        {
+            var valid = WorkoutTestBuilder.NewExerciseRequest();
+
+            _validator.Validate(valid with { Observations = null }).IsValid.Should().BeTrue();
+            _validator.Validate(valid with { Observations = new string('a', FieldLenghts.Observations) }).IsValid.Should().BeTrue();
+            _validator.Validate(valid with { Observations = new string('a', FieldLenghts.Observations + 1) })
+                .ShouldOnlyFailWith("Observations",
+                    Messages.ValidationObservationsTooLong.WithMaxLength(FieldLenghts.Observations));
+        }
     }
 
     public sealed class PlannedSetRequestValidatorTests

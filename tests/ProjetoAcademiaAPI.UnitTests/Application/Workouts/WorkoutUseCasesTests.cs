@@ -118,6 +118,23 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.Workouts
         }
 
         [Fact]
+        public async Task Update_ShouldReplaceExerciseObservations()
+        {
+            AllExercisesExist(true);
+            var workout = WorkoutTestBuilder.NewWorkout(_currentUser.UserId).WithId(4);
+            _workouts.GetByIdAsync(4, Arg.Any<CancellationToken>()).Returns(_ => Reloaded(workout));
+            var exercise = TwoExercises()[0];
+
+            var withText = await _update.ExecuteAsync(
+                4, new("Treino", null, DaysOfWeek.Friday, [exercise with { Observations = "Banco no 3" }]), CancellationToken.None);
+            var without = await _update.ExecuteAsync(
+                4, new("Treino", null, DaysOfWeek.Friday, [exercise]), CancellationToken.None);
+
+            withText.Exercises.Single().Observations.Should().Be("Banco no 3");
+            without.Exercises.Single().Observations.Should().BeNull();
+        }
+
+        [Fact]
         public async Task Update_ShouldKeepWorkout_WhenAnyExerciseDoesNotExist()
         {
             AllExercisesExist(false);
