@@ -9,6 +9,9 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Validators
 {
     public sealed class SessionSetRequestValidator : AbstractValidator<SessionSetRequest>
     {
+        // Limite da coluna decimal(6,2). A conversão de lb para kg só diminui o valor, então vale para qualquer tipo de peso.
+        private const decimal MaxWeight = 9999.99m;
+
         public SessionSetRequestValidator()
         {
             RuleFor(s => s.ExerciseId)
@@ -22,7 +25,9 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Validators
 
             RuleFor(s => s.Weight)
                 .NotNull().WithMessage(Messages.ValidationSessionSetWeightEmpty)
-                .GreaterThanOrEqualTo(0).WithMessage(Messages.ValidationSessionSetWeightNegative);
+                .GreaterThanOrEqualTo(0).WithMessage(Messages.ValidationSessionSetWeightNegative)
+                .LessThanOrEqualTo(MaxWeight).WithMessage(Messages.ValidationSessionSetWeightTooHigh)
+                .Must(HaveAtMostTwoDecimals).WithMessage(Messages.ValidationSessionSetWeightDecimals);
 
             RuleFor(s => s.WeightType)
                 .NotNull().WithMessage(Messages.ValidationSessionSetWeightTypeInvalid)
@@ -37,5 +42,8 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Validators
             RuleFor(s => s.Observations)
                 .MaximumLength(FieldLenghts.Observations).WithMessage(Messages.ValidationObservationsTooLong);
         }
+
+        //Compara o valor, e não a escala: zeros à direita (20,000) são válidos. Peso nulo é tratado pelo NotNull.
+        private static bool HaveAtMostTwoDecimals(decimal? weight) => weight is null || decimal.Round(weight.Value, 2) == weight.Value;
     }
 }

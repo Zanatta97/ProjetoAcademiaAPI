@@ -89,10 +89,13 @@ namespace ProjetoAcademiaAPI.Domain.Common
         #endregion
 
         #region SessionSet
+        public const string ValidationSessionSetNull = "A série informada não pode ser nula.";
         public const string ValidationSessionSetExerciseIdEmpty = "Informe o exercício da série.";
         public const string ValidationSessionSetPlannedSetIdInvalid = "A série planejada informada é inválida.";
         public const string ValidationSessionSetOrderZero = "A ordem da série deve ser maior que 0.";
         public const string ValidationSessionSetWeightNegative = "O peso da série não pode ser negativo.";
+        public const string ValidationSessionSetWeightTooHigh = "O peso da série deve ser no máximo 9999,99.";
+        public const string ValidationSessionSetWeightDecimals = "O peso da série deve ter no máximo 2 casas decimais.";
         public const string ValidationSessionSetRepsZero = "O número de repetições deve ser maior que 0.";
         public const string ValidationSessionSetCompletedAtEmpty = "A data de conclusão da série é obrigatória.";
         public const string ValidationSessionSetCompletedAtOutsideSession = "A série precisa ter sido concluída entre o início e o término do treino.";

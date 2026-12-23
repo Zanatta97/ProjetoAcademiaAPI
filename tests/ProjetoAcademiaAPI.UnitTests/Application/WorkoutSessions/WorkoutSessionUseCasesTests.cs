@@ -21,6 +21,7 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.WorkoutSessions
     public sealed class WorkoutSessionUseCasesTests
     {
         private readonly IWorkoutSessionRepository _sessions = Substitute.For<IWorkoutSessionRepository>();
+        private readonly IWorkoutRepository _workouts = Substitute.For<IWorkoutRepository>();
         private readonly IExerciseRepository _exercises = Substitute.For<IExerciseRepository>();
         private readonly IUnitOfWork _unitOfWork = Substitute.For<IUnitOfWork>();
         private readonly ICurrentUser _currentUser = Substitute.For<ICurrentUser>();
@@ -31,9 +32,10 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.WorkoutSessions
         public WorkoutSessionUseCasesTests()
         {
             _currentUser.UserId.Returns(Guid.NewGuid());
+            _workouts.ExistsAsync(_request.WorkoutId, Arg.Any<CancellationToken>()).Returns(true);
             _exercises.GetByIdAsync(1, Arg.Any<CancellationToken>()).Returns(new Exercise(null, "Supino", MuscleGroup.Chest, null));
             SaveHistory([]);
-            _create = new(_sessions, _exercises, _unitOfWork, _currentUser, new CreateWorkoutSessionRequestValidator());
+            _create = new(_sessions, _workouts, _exercises, _unitOfWork, _currentUser, new CreateWorkoutSessionRequestValidator());
         }
 
         private void SaveHistory(Dictionary<LoadKey, ExerciseBest> history) =>
@@ -81,6 +83,7 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.WorkoutSessions
             var response = await _create.ExecuteAsync(_request, CancellationToken.None);
 
             response.Id.Should().Be(7);
+            await _workouts.DidNotReceiveWithAnyArgs().ExistsAsync(default, default);
             _sessions.DidNotReceive().Add(Arg.Any<WorkoutSession>());
             await _unitOfWork.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
         }
@@ -106,6 +109,16 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.WorkoutSessions
             var act = () => _create.ExecuteAsync(_request, CancellationToken.None);
 
             await act.Should().ThrowAsync<ConflictException>();
+        }
+
+        [Fact]
+        public async Task Create_ShouldNotSave_WhenWorkoutDoesNotExist()
+        {
+            var act = () => _create.ExecuteAsync(_request with { WorkoutId = 99 }, CancellationToken.None);
+
+            await act.Should().ThrowAsync<NotFoundException>().WithMessage(Messages.WorkoutNotFound);
+            _sessions.DidNotReceive().Add(Arg.Any<WorkoutSession>());
+            await _unitOfWork.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
         }
 
         [Fact]

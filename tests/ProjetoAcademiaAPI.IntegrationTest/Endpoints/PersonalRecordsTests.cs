@@ -89,13 +89,13 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             Assert.Equal([false, true], records);
         }
 
-        [Fact(Skip = "Bug: a carga é comparada sem arredondar com a gravada em duas casas, e repeti-la vira recorde")]
-        public async Task Record_ShouldNotBeMarked_WhenSameLoadWithThreeDecimalsIsRepeated()
+        [Fact]
+        public async Task Record_ShouldNotBeMarked_WhenSameLoadIsRepeatedWithTrailingZeros()
         {
             var client = await fixture.CreateUserClientAsync();
 
-            // Enquanto a API aceitar três casas, repetir a carga não pode virar recorde.
-            var records = await RecordsOfAsync(client, Kg(20.004m), Kg(20.004m));
+            // Zeros à direita são aceitos e não mudam a carga: repeti-la não pode virar recorde.
+            var records = await RecordsOfAsync(client, Kg(20.25m), Kg(20.250m));
 
             Assert.Equal([false, false], records);
         }

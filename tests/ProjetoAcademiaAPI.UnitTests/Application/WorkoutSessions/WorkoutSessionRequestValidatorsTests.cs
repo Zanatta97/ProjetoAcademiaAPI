@@ -60,6 +60,26 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.WorkoutSessions
         }
 
         [Theory]
+        [InlineData(WeightType.Kg)]
+        [InlineData(WeightType.Lb)]
+        [InlineData(WeightType.Plate)]
+        public void Validate_ShouldLimitWeightToTheColumn_ForEveryWeightType(WeightType weightType)
+        {
+            _validator.Validate(Valid with { Weight = 9999.99m, WeightType = weightType }).IsValid.Should().BeTrue();
+            _validator.Validate(Valid with { Weight = 10_000m, WeightType = weightType })
+                .ShouldOnlyFailWith("Weight", Messages.ValidationSessionSetWeightTooHigh);
+        }
+
+        [Fact]
+        public void Validate_ShouldAcceptAtMostTwoDecimals_IgnoringTrailingZeros()
+        {
+            _validator.Validate(Valid with { Weight = 20.25m }).IsValid.Should().BeTrue();
+            _validator.Validate(Valid with { Weight = 20.000m }).IsValid.Should().BeTrue();
+            _validator.Validate(Valid with { Weight = 20.004m })
+                .ShouldOnlyFailWith("Weight", Messages.ValidationSessionSetWeightDecimals);
+        }
+
+        [Theory]
         [InlineData(null)]
         [InlineData((WeightType)99)]
         public void Validate_ShouldReject_WhenWeightTypeIsMissingOrUnknown(WeightType? weightType)
@@ -179,6 +199,20 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.WorkoutSessions
         public void Validate_ShouldReject_WhenThereAreNoSets()
         {
             _validator.Validate(Valid with { Sets = [] })
+                .ShouldOnlyFailWith("Sets", Messages.ValidationWorkoutSessionSetsEmpty);
+        }
+
+        [Fact]
+        public void Validate_ShouldReject_WhenSetIsNull()
+        {
+            _validator.Validate(Valid with { Sets = [SessionTestBuilder.NewSetRequest(), null!] })
+                .ShouldOnlyFailWith("Sets[1]", Messages.ValidationSessionSetNull);
+        }
+
+        [Fact]
+        public void Validate_ShouldReject_WhenSetsIsNull()
+        {
+            _validator.Validate(Valid with { Sets = null! })
                 .ShouldOnlyFailWith("Sets", Messages.ValidationWorkoutSessionSetsEmpty);
         }
 

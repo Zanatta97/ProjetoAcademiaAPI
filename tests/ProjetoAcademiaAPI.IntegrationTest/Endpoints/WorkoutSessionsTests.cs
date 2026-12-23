@@ -234,15 +234,17 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             await AssertNothingSavedAsync(client);
         }
 
-        [Fact(Skip = "Bug: workoutId não é verificado e a violação de FK responde 500")]
+        [Fact]
         public async Task Create_ShouldReturn404_WhenWorkoutDoesNotExist()
         {
             var client = await fixture.CreateUserClientAsync();
 
             await client.PostJsonAsync(Url, Session(long.MaxValue, Start, Kg(60)), HttpStatusCode.NotFound);
+
+            await AssertNothingSavedAsync(client);
         }
 
-        [Fact(Skip = "Bug: workoutId não é verificado e a sessão é gravada na ficha de outro usuário")]
+        [Fact]
         public async Task Create_ShouldReturn404_WhenWorkoutBelongsToAnotherUser()
         {
             var (_, foreignWorkoutId) = await CreateUserWithWorkoutAsync();
@@ -253,35 +255,49 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             await AssertNothingSavedAsync(client);
         }
 
-        [Fact(Skip = "Bug: item nulo em sets causa NullReferenceException e responde 500")]
+        [Fact]
         public async Task Create_ShouldReturn400_WhenSetIsNull()
         {
             var (client, workoutId) = await CreateUserWithWorkoutAsync();
 
-            await client.PostJsonAsync(Url, Session(workoutId, Start, [null]), HttpStatusCode.BadRequest);
+            var problem = await client.PostJsonAsync(Url, Session(workoutId, Start, [null]), HttpStatusCode.BadRequest);
+
+            Assert.Equal([Messages.ValidationSessionSetNull], problem.ErrorsOf("Sets[0]"));
+            await AssertNothingSavedAsync(client);
         }
 
-        [Fact(Skip = "Bug: peso acima de decimal(6,2) não é validado e responde 500")]
+        [Fact]
         public async Task Create_ShouldReturn400_WhenWeightDoesNotFitTheColumn()
         {
             var (client, workoutId) = await CreateUserWithWorkoutAsync();
 
-            await client.PostJsonAsync(Url, Session(workoutId, Start, Kg(10_000, 1)), HttpStatusCode.BadRequest);
+            var problem = await client.PostJsonAsync(Url, Session(workoutId, Start, Kg(10_000, 1)), HttpStatusCode.BadRequest);
+
+            Assert.Equal([Messages.ValidationSessionSetWeightTooHigh], problem.ErrorsOf("Sets[0].Weight"));
+            await AssertNothingSavedAsync(client);
         }
 
-        [Fact(Skip = "Bug: o POST devolve o peso com três casas e o banco grava com duas")]
-        public async Task Create_ShouldNotReturnValueDifferentFromStored_WhenWeightHasThreeDecimals()
+        [Fact]
+        public async Task Create_ShouldReturn400_WhenWeightHasMoreThanTwoDecimals()
         {
             var (client, workoutId) = await CreateUserWithWorkoutAsync();
 
-            var response = await client.PostAsJsonAsync(Url, Session(workoutId, Start, Kg(20.004m)));
+            var problem = await client.PostJsonAsync(Url, Session(workoutId, Start, Kg(20.004m)), HttpStatusCode.BadRequest);
 
-            // Recusar ou arredondar são saídas válidas. Responder um valor e gravar outro, não.
-            if (response.StatusCode == HttpStatusCode.BadRequest)
-                return;
-            var created = await response.ReadJsonAsync(HttpStatusCode.Created);
-            var read = await client.GetJsonAsync($"{Url}/{created.Id()}");
-            Assert.Equal(read.Array("sets")[0].Decimal("weight"), created.Array("sets")[0].Decimal("weight"));
+            Assert.Equal([Messages.ValidationSessionSetWeightDecimals], problem.ErrorsOf("Sets[0].Weight"));
+            await AssertNothingSavedAsync(client);
+        }
+
+        [Fact]
+        public async Task Create_ShouldAcceptArchivedWorkout()
+        {
+            var (client, workoutId) = await CreateUserWithWorkoutAsync();
+            await client.PostJsonAsync($"/api/workouts/{workoutId}/archive", new { }, HttpStatusCode.OK);
+
+            // Sessão feita offline chega depois de a ficha ser arquivada.
+            var created = await client.PostJsonAsync(Url, Session(workoutId, Start, Kg(60)));
+
+            Assert.Equal(workoutId, created.GetProperty("workoutId").GetInt64());
         }
 
         [Fact]
