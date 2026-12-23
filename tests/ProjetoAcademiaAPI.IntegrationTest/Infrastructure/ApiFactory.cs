@@ -19,8 +19,8 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Infrastructure
             ClientOptions.BaseAddress = new Uri("https://localhost");
         }
 
-        /// <summary>Limite de tentativas em /api/auth, na seção que a API lê hoje.</summary>
-        public static Dictionary<string, string> AuthLimit(int permitLimit, string section = "RateLimit:Auth") =>
+        /// <summary>Limite de tentativas em /api/auth, na seção do appsettings.</summary>
+        public static Dictionary<string, string> AuthLimit(int permitLimit, string section = "RateLimiting:Auth") =>
             new() { [$"{section}:PermitLimit"] = permitLimit.ToString() };
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)

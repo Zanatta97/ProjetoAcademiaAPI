@@ -1,5 +1,6 @@
 using System.Net;
-using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
 using ProjetoAcademiaAPI.Domain.Common;
 using ProjetoAcademiaAPI.IntegrationTest.Infrastructure;
 
@@ -60,7 +61,7 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
                 new { name = "Rosca", muscleGroup = "Inexistente" }, HttpStatusCode.BadRequest);
         }
 
-        [Fact(Skip = "Bug: campo obrigatório ausente é barrado antes do validator, com mensagem em inglês")]
+        [Fact]
         public async Task MissingField_ShouldBeExplainedInPortuguese()
         {
             var client = await fixture.CreateUserClientAsync();
@@ -71,14 +72,83 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             Assert.Equal([Messages.ValidationExerciseNameEmpty], problem.ErrorsOf("Name"));
         }
 
-        [Fact(Skip = "Bug: 401 e 403 saem sem corpo, fora do contrato de ProblemDetails com traceId")]
+        [Fact]
         public async Task AccessErrors_ShouldReturnProblemDetails()
         {
-            var unauthorized = await fixture.CreateAnonymousClient().GetAsync("/api/workouts");
-            var forbidden = await (await fixture.CreateUserClientAsync()).GetAsync("/api/admin/logs");
+            var anonymous = fixture.CreateAnonymousClient();
+            var user = await fixture.CreateUserClientAsync();
 
-            foreach (var response in new[] { unauthorized, forbidden })
-                Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+            var unauthorized = await anonymous.GetAsync("/api/workouts");
+            await AssertProblemAsync(unauthorized, HttpStatusCode.Unauthorized, "Não autorizado");
+            Assert.Equal("Bearer", Assert.Single(unauthorized.Headers.WwwAuthenticate).Scheme);
+
+            await AssertProblemAsync(await user.GetAsync("/api/admin/logs"), HttpStatusCode.Forbidden, "Acesso negado");
+            await AssertProblemAsync(await user.GetAsync("/api/inexistente"), HttpStatusCode.NotFound, "Não encontrado");
+            await AssertProblemAsync(await user.DeleteAsync("/api/exercises"), HttpStatusCode.MethodNotAllowed, "Método não permitido");
+        }
+
+        [Theory]
+        [InlineData("{ \"name\": ")]
+        [InlineData("{ \"name\": \"Rosca\", \"muscleGroup\": \"Inexistente\" }")]
+        [InlineData("{ \"name\": 5, \"muscleGroup\": \"Biceps\" }")]
+        public async Task InvalidJson_ShouldBeExplainedInPortuguese_WithoutInternalDetails(string json)
+        {
+            var client = await fixture.CreateUserClientAsync();
+
+            var response = await client.PostAsync("/api/exercises", new StringContent(json, Encoding.UTF8, "application/json"));
+            var problem = await AssertProblemAsync(response, HttpStatusCode.BadRequest, "Dados inválidos");
+
+            var field = Assert.Single(problem.GetProperty("errors").EnumerateObject());
+            Assert.Equal([Messages.RequestValueInvalid], problem.ErrorsOf(field.Name));
+        }
+
+        // O /api/auth não passa pelo MVC: a leitura do corpo é outra.
+        [Theory]
+        [InlineData("{")]
+        [InlineData("{}")]
+        public async Task InvalidAuthJson_ShouldBeExplainedInPortuguese_WithoutInternalDetails(string json)
+        {
+            var response = await fixture.CreateAnonymousClient()
+                .PostAsync("/api/auth/register", new StringContent(json, Encoding.UTF8, "application/json"));
+            var problem = await AssertProblemAsync(response, HttpStatusCode.BadRequest, "Dados inválidos");
+
+            Assert.Equal([Messages.RequestValueInvalid], problem.ErrorsOf("$"));
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("null")]
+        public async Task EmptyBody_ShouldBeExplainedInPortuguese(string json)
+        {
+            var client = await fixture.CreateUserClientAsync();
+
+            var response = await client.PostAsync("/api/exercises", new StringContent(json, Encoding.UTF8, "application/json"));
+            var problem = await AssertProblemAsync(response, HttpStatusCode.BadRequest, "Dados inválidos");
+
+            Assert.Equal([Messages.RequestBodyEmpty], problem.ErrorsOf(""));
+        }
+
+        [Fact]
+        public async Task InvalidQueryValue_ShouldBeExplainedInPortuguese()
+        {
+            var client = await fixture.CreateUserClientAsync();
+
+            var response = await client.GetAsync("/api/exercises?includeArchived=talvez");
+            var problem = await AssertProblemAsync(response, HttpStatusCode.BadRequest, "Dados inválidos");
+
+            Assert.Equal([Messages.RequestValueNotAccepted("talvez")], problem.ErrorsOf("IncludeArchived"));
+        }
+
+        private static async Task<JsonElement> AssertProblemAsync(
+            HttpResponseMessage response, HttpStatusCode status, string title)
+        {
+            var problem = await response.ReadJsonAsync(status);
+
+            Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+            Assert.Equal((int)status, problem.Number("status"));
+            Assert.Equal(title, problem.Text("title"));
+            Assert.False(string.IsNullOrEmpty(problem.Text("traceId")));
+            return problem;
         }
     }
 }

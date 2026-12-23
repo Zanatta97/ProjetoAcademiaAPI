@@ -16,7 +16,12 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.Validators
                     .GreaterThan(0)
                     .WithMessage(Messages.ValidationWorkoutExerciseRestZero);
 
-            RuleForEach(e => e.PlannedSets).SetValidator(new PlannedSetRequestValidator());
+            RuleFor(e => e.PlannedSets)
+                .NotNull().WithMessage(Messages.ValidationWorkoutExercisePlannedSetsNull);
+
+            RuleForEach(e => e.PlannedSets)
+                .NotNull().WithMessage(Messages.ValidationPlannedSetNull)
+                .SetValidator(new PlannedSetRequestValidator());
         }
     }
 }

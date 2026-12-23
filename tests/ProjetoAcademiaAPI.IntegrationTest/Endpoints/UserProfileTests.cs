@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using ProjetoAcademiaAPI.Domain.Common;
 using ProjetoAcademiaAPI.IntegrationTest.Infrastructure;
 
 namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
@@ -78,6 +79,17 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
 
             await client.PostJsonAsync("/api/weight-entries", new { entryDate = "2026-01-05", weight = 80 });
             await (await client.GetAsync(url)).ReadJsonAsync(HttpStatusCode.BadRequest); // sem altura
+        }
+
+        [Fact]
+        public async Task Put_ShouldReturn400_WhenTimeZoneIsMissing()
+        {
+            var client = await fixture.CreateUserClientAsync();
+
+            var problem = await client.PutJsonAsync(
+                Url, new { weeklyCardioGoalMinutes = 150, defaultRestTimeSeconds = 60 }, HttpStatusCode.BadRequest);
+
+            Assert.Equal([Messages.TimeZoneCannotBeNullOrEmpty], problem.ErrorsOf("TimeZone"));
         }
     }
 }

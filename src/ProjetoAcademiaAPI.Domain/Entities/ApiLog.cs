@@ -41,7 +41,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
                 OccurredAt = ocurredAt,
                 Method = Truncate(method, MaxMethodLength),
                 Path = Truncate(path, MaxUrlLength),
-                QueryString = queryString,
+                QueryString = queryString is null ? null : Truncate(queryString, MaxUrlLength),
                 StatusCode = statusCode,
                 ElapsedMs = elapsedMs,
                 UserId = userId,

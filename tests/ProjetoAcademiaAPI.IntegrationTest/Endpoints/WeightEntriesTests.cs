@@ -1,4 +1,5 @@
 using System.Net;
+using ProjetoAcademiaAPI.Domain.Common;
 using ProjetoAcademiaAPI.IntegrationTest.Infrastructure;
 
 namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
@@ -75,15 +76,19 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             await owner.GetJsonAsync(url);
         }
 
-        [Fact(Skip = "Bug: peso com mais de 2 casas é devolvido sem arredondar, mas gravado arredondado (0,001 vira 0)")]
-        public async Task Create_ShouldReturnTheStoredWeight()
+        [Fact]
+        public async Task Create_ShouldReturn400_WhenWeightHasMoreThanTwoDecimals()
         {
             var client = await fixture.CreateUserClientAsync();
 
-            var created = await client.PostJsonAsync(Url, Body("2026-01-05", 80.123m));
-            var read = await client.GetJsonAsync($"{Url}/{created.Id()}");
+            foreach (var weight in new[] { 80.123m, 0.001m })
+            {
+                var problem = await client.PostJsonAsync(Url, Body("2026-01-05", weight), HttpStatusCode.BadRequest);
+                Assert.Equal([Messages.ValidationWeightEntryWeightDecimals], problem.ErrorsOf("Weight"));
+            }
 
-            Assert.Equal(read.GetProperty("weight").GetDecimal(), created.GetProperty("weight").GetDecimal());
+            Assert.Empty((await client.GetJsonAsync(Url)).Items());
+            await client.PostJsonAsync(Url, Body("2026-01-05", 80.000m));
         }
     }
 }

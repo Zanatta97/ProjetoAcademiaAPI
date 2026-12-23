@@ -22,7 +22,9 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.Validators
             RuleFor(x => x.Exercises)
                 .NotEmpty().WithMessage(Messages.ValidationWorkoutExercisesEmpty);
 
-            RuleForEach(x => x.Exercises).SetValidator(new WorkoutExerciseRequestValidator());
+            RuleForEach(x => x.Exercises)
+                .NotNull().WithMessage(Messages.ValidationWorkoutExerciseNull)
+                .SetValidator(new WorkoutExerciseRequestValidator());
 
             RuleFor(x => x.DaysOfWeek)
                 .IsInEnum()

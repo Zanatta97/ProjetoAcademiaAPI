@@ -1,3 +1,4 @@
+using System.Globalization;
 using FluentAssertions;
 using ProjetoAcademiaAPI.Application.Features.WeightEntries.Requests;
 using ProjetoAcademiaAPI.Application.Features.WeightEntries.Validators;
@@ -12,21 +13,24 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.WeightEntries
 
         private readonly CreateWeightEntryValidator _validator = new();
 
+        // Texto, e não double: a conversão de double para decimal deixa resíduo além da 2ª casa.
+        private static decimal Parse(string weight) => decimal.Parse(weight, CultureInfo.InvariantCulture);
+
         [Theory]
-        [InlineData(0.1)]
-        [InlineData(500)]
-        public void Validate_ShouldAcceptWeightWithinRange(double weight)
+        [InlineData("0.1")]
+        [InlineData("500")]
+        public void Validate_ShouldAcceptWeightWithinRange(string weight)
         {
-            _validator.Validate(Valid with { Weight = (decimal)weight }).IsValid.Should().BeTrue();
+            _validator.Validate(Valid with { Weight = Parse(weight) }).IsValid.Should().BeTrue();
         }
 
         [Theory]
-        [InlineData(0)]
-        [InlineData(-1)]
-        [InlineData(500.01)]
-        public void Validate_ShouldReject_WhenWeightIsOutOfRange(double weight)
+        [InlineData("0")]
+        [InlineData("-1")]
+        [InlineData("500.01")]
+        public void Validate_ShouldReject_WhenWeightIsOutOfRange(string weight)
         {
-            _validator.Validate(Valid with { Weight = (decimal)weight })
+            _validator.Validate(Valid with { Weight = Parse(weight) })
                 .ShouldOnlyFailWith("Weight", Messages.ValidationWeightEntryWeightInvalid);
         }
 
@@ -45,6 +49,24 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.WeightEntries
 
             _validator.Validate(Valid with { EntryDate = future })
                 .ShouldOnlyFailWith("EntryDate", Messages.ValidationWeightEntryDateFuture);
+        }
+
+        [Theory]
+        [InlineData("80.123")]
+        [InlineData("0.001")]
+        public void Validate_ShouldReject_WhenWeightHasMoreThanTwoDecimals(string weight)
+        {
+            _validator.Validate(Valid with { Weight = Parse(weight) })
+                .ShouldOnlyFailWith("Weight", Messages.ValidationWeightEntryWeightDecimals);
+        }
+
+        [Theory]
+        [InlineData("80.12")]
+        [InlineData("80.000")] // zeros à direita não mudam o valor
+        public void Validate_ShouldAcceptUpToTwoDecimals(string weight)
+        {
+            _validator.Validate(Valid with { Weight = Parse(weight) })
+                .IsValid.Should().BeTrue();
         }
     }
 }

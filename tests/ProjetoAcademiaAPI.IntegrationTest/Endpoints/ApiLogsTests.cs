@@ -171,7 +171,7 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             Assert.Null(await FindAsync(traceId, "&to=2026-01-01T00:00:00Z"));
         }
 
-        [Fact(Skip = "Bug: query string maior que 2048 estoura a coluna e o lote inteiro de logs se perde")]
+        [Fact]
         public async Task Log_ShouldBeKept_WhenQueryStringIsTooLong()
         {
             await SetDetailedAsync(true);

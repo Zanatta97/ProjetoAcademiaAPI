@@ -29,7 +29,7 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.Dashboard
                 .ShouldOnlyFailWith("EndDate", Messages.StartTimeCannotBeAfterEndTime);
         }
 
-        [Fact(Skip = "Bug: NotEmpty em bool recusa includeArchivedExercises=false")]
+        [Fact]
         public void Validate_ShouldAccept_WhenArchivedExercisesAreNotRequested()
         {
             _all.Validate(new GetAllExercisesProgressRequest(false, Day, Day)).IsValid.Should().BeTrue();

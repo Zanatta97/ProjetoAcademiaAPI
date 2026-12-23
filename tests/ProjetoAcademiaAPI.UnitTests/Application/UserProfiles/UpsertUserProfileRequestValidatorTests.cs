@@ -66,11 +66,11 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.UserProfiles
                 .Should().Contain(e => e.ErrorMessage == Messages.TimeZoneCannotBeNullOrEmpty);
         }
 
-        [Fact(Skip = "Bug: o validator lança ArgumentNullException quando o fuso é nulo")]
+        [Fact]
         public void Validate_ShouldReject_WhenTimeZoneIsNull()
         {
-            _validator.Validate(Valid with { TimeZone = null! }).Errors
-                .Should().Contain(e => e.ErrorMessage == Messages.TimeZoneCannotBeNullOrEmpty);
+            _validator.Validate(Valid with { TimeZone = null! })
+                .ShouldOnlyFailWith("TimeZone", Messages.TimeZoneCannotBeNullOrEmpty);
         }
     }
 }

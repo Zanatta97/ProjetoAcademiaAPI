@@ -73,6 +73,23 @@ namespace ProjetoAcademiaAPI.UnitTests.Application.Workouts
             Validate("Treino A", null, DaysOfWeek.Monday, ValidExercise(), invalid)
                 .ShouldOnlyFailWith("Exercises[1].PlannedSets[0].Quantity", Messages.ValidationPlannedSetsQuantityZero);
         }
+
+        [Fact]
+        public void Validate_ShouldReject_WhenListHasNullItem()
+        {
+            Validate("Treino A", null, DaysOfWeek.Monday, ValidExercise(), null!)
+                .ShouldOnlyFailWith("Exercises[1]", Messages.ValidationWorkoutExerciseNull);
+
+            Validate("Treino A", null, DaysOfWeek.Monday, WorkoutTestBuilder.NewExerciseRequest(1, 90, [null!]))
+                .ShouldOnlyFailWith("Exercises[0].PlannedSets[0]", Messages.ValidationPlannedSetNull);
+        }
+
+        [Fact]
+        public void Validate_ShouldReject_WhenPlannedSetsAreMissing()
+        {
+            Validate("Treino A", null, DaysOfWeek.Monday, ValidExercise() with { PlannedSets = null! })
+                .ShouldOnlyFailWith("Exercises[0].PlannedSets", Messages.ValidationWorkoutExercisePlannedSetsNull);
+        }
     }
 
     public sealed class CreateWorkoutRequestValidatorTests : WorkoutRequestValidatorTests

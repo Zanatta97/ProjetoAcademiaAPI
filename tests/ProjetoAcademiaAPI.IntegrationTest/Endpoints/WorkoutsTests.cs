@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using ProjetoAcademiaAPI.Domain.Common;
 using ProjetoAcademiaAPI.IntegrationTest.Infrastructure;
 using static ProjetoAcademiaAPI.IntegrationTest.Infrastructure.WorkoutPayloads;
 
@@ -118,13 +119,45 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             Assert.Empty(await ListNamesAsync(other));
         }
 
-        [Fact(Skip = "Bug: item nulo em exercises ou plannedSets causa NullReferenceException e responde 500")]
+        [Fact]
         public async Task Create_ShouldReturn400_WhenListHasNullItem()
         {
             var client = await fixture.CreateUserClientAsync();
 
-            await client.PostJsonAsync(Url, Workout("Exercício nulo", [null!]), HttpStatusCode.BadRequest);
-            await client.PostJsonAsync(Url, Workout("Série nula", Exercise(1, 90, [null!])), HttpStatusCode.BadRequest);
+            var nullExercise = await client.PostJsonAsync(Url, Workout("Exercício nulo", [null!]), HttpStatusCode.BadRequest);
+            var nullSet = await client.PostJsonAsync(Url, Workout("Série nula", Exercise(1, 90, [null!])), HttpStatusCode.BadRequest);
+
+            AssertNullItemErrors(nullExercise, nullSet);
+        }
+
+        [Fact]
+        public async Task Update_ShouldReturn400AndKeepWorkout_WhenListHasNullItem()
+        {
+            var client = await fixture.CreateUserClientAsync();
+            var url = $"{Url}/{(await client.PostJsonAsync(Url, Workout("Intacta", Exercise(1)))).Id()}";
+
+            var nullExercise = await client.PutJsonAsync(url, Workout("Exercício nulo", [null!]), HttpStatusCode.BadRequest);
+            var nullSet = await client.PutJsonAsync(url, Workout("Série nula", Exercise(1, 90, [null!])), HttpStatusCode.BadRequest);
+
+            AssertNullItemErrors(nullExercise, nullSet);
+            Assert.Equal("Intacta", (await client.GetJsonAsync(url)).Text("name"));
+        }
+
+        [Fact]
+        public async Task Create_ShouldReturn400_WhenPlannedSetsAreMissing()
+        {
+            var client = await fixture.CreateUserClientAsync();
+
+            var problem = await client.PostJsonAsync(
+                Url, Workout("Sem séries", new { exerciseId = 1, restSeconds = 90 }), HttpStatusCode.BadRequest);
+
+            Assert.Equal([Messages.ValidationWorkoutExercisePlannedSetsNull], problem.ErrorsOf("Exercises[0].PlannedSets"));
+        }
+
+        private static void AssertNullItemErrors(JsonElement nullExercise, JsonElement nullSet)
+        {
+            Assert.Equal([Messages.ValidationWorkoutExerciseNull], nullExercise.ErrorsOf("Exercises[0]"));
+            Assert.Equal([Messages.ValidationPlannedSetNull], nullSet.ErrorsOf("Exercises[0].PlannedSets[0]"));
         }
     }
 }

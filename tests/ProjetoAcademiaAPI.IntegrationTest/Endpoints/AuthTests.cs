@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using ProjetoAcademiaAPI.Domain.Common;
 using ProjetoAcademiaAPI.IntegrationTest.Infrastructure;
 
 namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
@@ -88,13 +89,30 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Endpoints
             Assert.NotEmpty(problem.ErrorsOf("DuplicateEmail"));
         }
 
-        [Fact(Skip = "Bug: as mensagens do Identity saem em inglês")]
+        [Fact]
         public async Task Register_ShouldExplainErrorInPortuguese()
         {
             var problem = await fixture.CreateAnonymousClient().PostJsonAsync(
                 "/api/auth/register", new { email = ApiFixture.NewEmail(), password = "1234567" }, HttpStatusCode.BadRequest);
 
-            Assert.Contains("caracteres", Assert.Single(problem.ErrorsOf("PasswordTooShort")));
+            Assert.Equal([Messages.IdentityPasswordTooShort(8)], problem.ErrorsOf("PasswordTooShort"));
+        }
+
+        [Fact]
+        public async Task Register_ShouldKeepIdentityCodesAsKeys()
+        {
+            var email = ApiFixture.NewEmail();
+            await fixture.RegisterAsync(email);
+            var client = fixture.CreateAnonymousClient();
+
+            var duplicate = await client.PostJsonAsync(
+                "/api/auth/register", new { email, password = ApiFixture.Password }, HttpStatusCode.BadRequest);
+            var invalid = await client.PostJsonAsync(
+                "/api/auth/register", new { email = "sem-arroba", password = ApiFixture.Password }, HttpStatusCode.BadRequest);
+
+            Assert.Equal([Messages.IdentityDuplicateEmail(email)], duplicate.ErrorsOf("DuplicateEmail"));
+            Assert.Equal([Messages.IdentityDuplicateUserName(email)], duplicate.ErrorsOf("DuplicateUserName"));
+            Assert.Equal([Messages.IdentityInvalidEmail("sem-arroba")], invalid.ErrorsOf("InvalidEmail"));
         }
 
         [Theory]

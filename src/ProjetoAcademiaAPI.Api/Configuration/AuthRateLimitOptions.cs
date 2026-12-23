@@ -4,7 +4,7 @@ namespace ProjetoAcademiaAPI.Api.Configuration
 {
     public sealed class AuthRateLimitOptions
     {
-        public const string SectionName = "RateLimit:Auth";
+        public const string SectionName = "RateLimiting:Auth";
 
         /// <summary>
         /// Define o valor máximo de solicitações permitidas por janela de tempo para autenticação.

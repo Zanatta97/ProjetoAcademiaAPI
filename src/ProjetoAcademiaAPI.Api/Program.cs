@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using ProjetoAcademiaAPI.Api.Configuration;
+using ProjetoAcademiaAPI.Api.Errors;
 using ProjetoAcademiaAPI.Api.Logging;
 using ProjetoAcademiaAPI.Application;
 using ProjetoAcademiaAPI.Infra.DI;
@@ -38,6 +39,9 @@ app.UseMiddleware<RequestLoggindMiddleware>();
 //Pega a exceção de qualquer ponto abaixo e retorna um erro padronizado para o cliente, sem expor detalhes do servidor.
 app.UseExceptionHandler();
 
+// Por fora da autenticação e do roteamento, que devolvem 401, 403, 404 e 405 sem corpo.
+// Resposta que já tem corpo passa intacta.
+app.UseStatusCodePages(StatusCodeProblemDetails.WriteAsync);
 
 //Somente em produção, força o uso de HTTPS e HSTS (HTTP Strict Transport Security) para melhorar a segurança.
 if (!app.Environment.IsDevelopment())
