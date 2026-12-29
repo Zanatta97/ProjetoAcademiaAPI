@@ -1,6 +1,6 @@
 # ProjetoAcademia — Backend
 
-API .NET 10 do Projeto Academia. Arquitetura, stack, modelo de dados e convenções estão no
+API .NET 11 do Projeto Academia. Arquitetura, stack, modelo de dados e convenções estão no
 `Planejamento.md` do repo pai (`../Planejamento.md`). O `CLAUDE.md` do repo pai também vale aqui.
 
 ## Modo mentoria — leia antes de qualquer coisa
@@ -22,9 +22,12 @@ CLAUDE.md global:
 
 ## Resumo do que o código deve seguir
 
-- Clean Architecture com um projeto por camada: `Domain` → `Application` → `Infrastructure` → `Api`.
-- `Domain` sem referência a nada; `Application` só `Domain` + AutoMapper + FluentValidation;
-  `Infrastructure` com EF Core / Identity; `Api` usa `Infrastructure` só no `Program.cs`.
+- Clean Architecture com um projeto por camada: `Domain` → `Application` → `Infra` → `Api`.
+- `Domain` sem referência a nada; `Application` só `Domain` + FluentValidation (e
+  `FluentValidation.DependencyInjectionExtensions`);
+  `Infra` com EF Core / Identity; `Api` usa `Infra` só para registrar
+  serviços (`Program.cs` e extensões de configuração).
+- Mapeamento manual, por extensões `ToResponse()` em classes `...Mappings`.
 - Um caso de uso por classe (`...UseCase`), sem MediatR. Controllers chamam casos de uso.
 - `UserId` vem sempre de `ICurrentUser`, nunca do corpo ou da rota.
 - Identificadores em inglês; mensagens, comentários e documentação em português.

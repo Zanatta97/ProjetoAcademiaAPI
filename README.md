@@ -9,16 +9,16 @@ pai.
 
 ## Stack
 
-- .NET 10 (LTS), ASP.NET Core com controllers
+- .NET 11, ASP.NET Core com controllers
 - EF Core + SQL Server (Azure SQL Database em produção), tabelas e colunas em snake_case
 - ASP.NET Core Identity com bearer token e refresh
-- AutoMapper e FluentValidation
+- FluentValidation; mapeamento manual por extensões `ToResponse()`
 - OpenAPI nativo + Scalar
-- xUnit, `WebApplicationFactory` e Testcontainers nos testes
+- xUnit, `WebApplicationFactory` e LocalDB nos testes (os de integração só rodam no Windows)
 
 ## Estrutura
 
-Clean Architecture com um projeto por camada: `Domain` → `Application` → `Infrastructure` → `Api`.
+Clean Architecture com um projeto por camada: `Domain` → `Application` → `Infra` → `Api`.
 
 ## Como rodar
 
