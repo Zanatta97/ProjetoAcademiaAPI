@@ -51,8 +51,9 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         /// </summary>
         /// <param name="exerciseId">O identificador do exercício a ser adicionado.</param>
         /// <param name="restSeconds">O tempo de descanso em segundos, ou null se nenhum descanso for especificado.</param>
+        /// <param name="observations">Observações sobre o exercício, ou null se nenhuma observação for especificada.</param>
         /// <returns>Retorna o exercício adicionado.</returns>
-        public WorkoutExercise AddExercise(long exerciseId, int? restSeconds)
+        public WorkoutExercise AddExercise(long exerciseId, int? restSeconds, string? observations)
         {
             //Refazendo a ordem dos exercicios antes de adicionar um novo, para garantir que a ordem esteja correta.
             var orderedExercises = _exercises.OrderBy(e => e.Order).ToArray();
@@ -62,7 +63,7 @@ namespace ProjetoAcademiaAPI.Domain.Entities
                 orderedExercises[i].SetOrder(i + 1);
             }
 
-            var item = new WorkoutExercise(UserId, Id, exerciseId, _exercises.Count + 1, restSeconds, null);
+            var item = new WorkoutExercise(UserId, Id, exerciseId, _exercises.Count + 1, restSeconds, observations);
             _exercises.Add(item);
             return item;
         }

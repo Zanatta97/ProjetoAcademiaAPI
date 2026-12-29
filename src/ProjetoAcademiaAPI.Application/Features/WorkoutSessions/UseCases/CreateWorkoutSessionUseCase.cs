@@ -16,6 +16,7 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.UseCases
 {
     public sealed class CreateWorkoutSessionUseCase(
         IWorkoutSessionRepository sessions,
+        IWorkoutRepository workouts,
         IExerciseRepository exercises,
         IUnitOfWork unitOfWork,
         ICurrentUser currentUser,
@@ -31,6 +32,9 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.UseCases
             if (existing is not null)
                 return existing.ToResponse();
 
+            //Ficha arquivada é aceita: o app pode enviar depois uma sessão feita offline.
+            if (!await workouts.ExistsAsync(request.WorkoutId, ct))
+                throw new NotFoundException(Messages.WorkoutNotFound);
 
             var session = WorkoutSession.Register(
                 currentUser.UserId,
@@ -49,9 +53,11 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.UseCases
                     set.ExerciseId,
                     set.PlannedSetId,
                     set.SetType,
-                    set.WeightKg,
+                    set.Weight!.Value,
+                    set.WeightType!.Value,
                     set.Reps,
-                    set.CompletedAt);
+                    set.CompletedAt,
+                    set.Observations);
             }
 
             //Recorde pessoal: busca o melhor do histórico de séries para cada exercício e tipo de série, e atualiza o recorde pessoal do cliente.

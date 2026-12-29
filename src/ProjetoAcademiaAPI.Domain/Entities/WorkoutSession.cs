@@ -61,16 +61,17 @@ namespace ProjetoAcademiaAPI.Domain.Entities
         /// <param name="weightKg">O peso executado, em quilogramas.</param>
         /// <param name="reps">O número de repetições concluídas.</param>
         /// <param name="completedAt">A data e hora em que a série foi concluída.</param>
+        /// <param name="observations">Observações sobre a série.</param>
         /// <returns>Retorna a série adicionada.</returns>
-        public SessionSet AddSet(long exerciseId, long? plannedSetId, SetType setType,
-                                 decimal weightKg, int reps, DateTimeOffset completedAt)
+        public SessionSet AddSet(long exerciseId, long? plannedSetId, SetType setType, decimal weight, WeightType weightType,
+                                 int reps, DateTimeOffset completedAt, string? observations)
         {
-            var set = new SessionSet(UserId, Id, exerciseId, plannedSetId, _sets.Count + 1, setType, weightKg, reps, completedAt);
+            var set = new SessionSet(UserId, Id, exerciseId, plannedSetId, _sets.Count + 1, setType, weight, weightType, reps, completedAt, observations);
 
             _sets.Add(set);
 
             if (setType.CountAsVolume())
-                TotalVolumeKg += weightKg * reps;
+                TotalVolumeKg += weightType.ToVolumeKg(weight) * reps;
 
             return set;
         }

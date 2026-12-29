@@ -1,6 +1,7 @@
 ﻿using ProjetoAcademiaAPI.Application.Common;
 using ProjetoAcademiaAPI.Application.Features.Dashboard.Responses;
 using ProjetoAcademiaAPI.Domain.Entities;
+using ProjetoAcademiaAPI.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -29,16 +30,20 @@ namespace ProjetoAcademiaAPI.Application.Features.Dashboard
             TimeZoneInfo tz)
         {
             return sets
-                .GroupBy(s => DateTimeConversionHelper.ToLocalDate(s.CompletedAt, tz))
+                .GroupBy(s => new
+                {
+                    Date = DateTimeConversionHelper.ToLocalDate(s.CompletedAt, tz),
+                    IsPlate = s.WeightType == WeightType.Plate
+                })
                 .Select(day =>
                 {
                     var best = day
-                        .OrderByDescending(s => s.WeightKg)
+                        .OrderByDescending(s => s.ComparableLoad)
                         .ThenByDescending(s => s.Reps)
                         .ThenByDescending(s => s.Id)
                         .First();
 
-                    return new ExerciseProgressResponse(day.Key, best.Reps, best.WeightKg);
+                    return new ExerciseProgressResponse(day.Key.Date, best.Reps, best.Weight, best.WeightType, best.WeightKg);
                 })
                 .OrderBy(p => p.RecordedDate)
                 .ToList();

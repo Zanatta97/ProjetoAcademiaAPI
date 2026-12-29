@@ -36,6 +36,14 @@ namespace ProjetoAcademiaAPI.IntegrationTest.Infrastructure
 
         public static int Number(this JsonElement json, string property) => json.GetProperty(property).GetInt32();
 
+        public static decimal Decimal(this JsonElement json, string property) => json.GetProperty(property).GetDecimal();
+
+        public static bool IsNull(this JsonElement json, string property) =>
+            json.GetProperty(property).ValueKind == JsonValueKind.Null;
+
+        public static JsonElement[] Array(this JsonElement json, string property) =>
+            [.. json.GetProperty(property).EnumerateArray()];
+
         public static JsonElement[] Items(this JsonElement page) => [.. page.GetProperty("items").EnumerateArray()];
 
         /// <summary>Mensagens de um campo em um ValidationProblemDetails; vazio se o campo não falhou.</summary>

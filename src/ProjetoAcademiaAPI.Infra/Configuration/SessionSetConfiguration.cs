@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using ProjetoAcademiaAPI.Domain.Common;
 using ProjetoAcademiaAPI.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -23,6 +24,8 @@ namespace ProjetoAcademiaAPI.Infra.Configuration
                 .WithMany()
                 .HasForeignKey(s => s.ExerciseId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Property(s => s.Observations).HasMaxLength(FieldLenghts.Observations);
         }
     }
 }

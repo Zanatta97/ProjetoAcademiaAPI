@@ -33,8 +33,10 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Validators
             RuleFor(w => w.Sets)
                 .NotEmpty().WithMessage(Messages.ValidationWorkoutSessionSetsEmpty);
 
-            RuleForEach(w => w.Sets).SetValidator(new SessionSetRequestValidator())
-                .Must((session, set) => set.CompletedAt >= session.StartedAt && set.CompletedAt <= session.FinishedAt)
+            RuleForEach(w => w.Sets)
+                .NotNull().WithMessage(Messages.ValidationSessionSetNull)
+                .SetValidator(new SessionSetRequestValidator())
+                .Must((session, set) => set is null || (set.CompletedAt >= session.StartedAt && set.CompletedAt <= session.FinishedAt))
                 .WithMessage(Messages.ValidationSessionSetCompletedAtOutsideSession);
         }
 

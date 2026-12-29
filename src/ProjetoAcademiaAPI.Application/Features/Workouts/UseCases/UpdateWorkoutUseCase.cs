@@ -42,7 +42,7 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.UseCases
 
             foreach (var item in request.Exercises)
             {
-                var workoutExercise = existingWorkout.AddExercise(item.ExerciseId, item.RestSeconds);
+                var workoutExercise = existingWorkout.AddExercise(item.ExerciseId, item.RestSeconds, item.Observations);
 
                 foreach (var set in item.PlannedSets)
                 {

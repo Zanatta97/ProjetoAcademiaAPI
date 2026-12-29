@@ -14,13 +14,13 @@ namespace ProjetoAcademiaAPI.UnitTests.Helpers
             new(userId ?? Guid.NewGuid(), name, DaysOfWeek.Monday, null);
 
         public static WorkoutExercise AddExerciseTo(Workout workout, long exerciseId, int? restSeconds = null) =>
-            workout.AddExercise(exerciseId, restSeconds);
+            workout.AddExercise(exerciseId, restSeconds, observations: null);
 
         public static WorkoutExerciseRequest NewExerciseRequest(
             long exerciseId = 1,
             int? restSeconds = 90,
             params PlannedSetRequest[] plannedSets) =>
-            new(exerciseId, restSeconds, plannedSets);
+            new(exerciseId, restSeconds, Observations: null, plannedSets);
 
         public static PlannedSetRequest NewPlannedSetRequest(
             int quantity = 3,

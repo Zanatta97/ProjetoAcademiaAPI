@@ -8,6 +8,13 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
     public interface IWorkoutRepository : IRepository<Workout>
     {
         /// <summary>
+        /// Verifica se o treino existe para o usuário atual, ativo ou arquivado, sem carregá-lo.
+        /// </summary>
+        /// <param name="id">O ID do treino a ser verificado.</param>
+        /// <param name="ct">Token de cancelamento</param>
+        public Task<bool> ExistsAsync(long id, CancellationToken ct);
+
+        /// <summary>
         /// Retorna apenas os treinos ativos (não arquivados), ordenados por nome, sem rastreamento.
         /// </summary>
         /// <param name="ct">Token de cancelamento</param>

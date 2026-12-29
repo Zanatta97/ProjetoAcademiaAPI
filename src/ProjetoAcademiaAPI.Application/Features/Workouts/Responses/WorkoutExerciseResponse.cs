@@ -25,5 +25,6 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.Responses
         string ExerciseName,
         int Order,
         int? RestSeconds,
+        string? Observations,
         IReadOnlyList<PlannedSetResponse> PlannedSets);
 }

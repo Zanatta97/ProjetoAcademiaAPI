@@ -16,6 +16,10 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.Validators
                     .GreaterThan(0)
                     .WithMessage(Messages.ValidationWorkoutExerciseRestZero);
 
+            RuleFor(e => e.Observations)
+                    .MaximumLength(FieldLenghts.Observations)
+                    .WithMessage(Messages.ValidationObservationsTooLong);
+
             RuleFor(e => e.PlannedSets)
                 .NotNull().WithMessage(Messages.ValidationWorkoutExercisePlannedSetsNull);
 

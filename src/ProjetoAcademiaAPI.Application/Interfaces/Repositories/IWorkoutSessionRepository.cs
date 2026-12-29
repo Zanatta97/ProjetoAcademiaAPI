@@ -32,7 +32,7 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
         /// <param name="exercisesIds">Os identificadores dos exercícios para os quais buscar as melhores séries.</param>
         /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
         /// <returns>Apenas as melhores séries de cada exercício, entre as séries do tipo Working ou Drop.</returns>
-        Task<IReadOnlyDictionary<long, ExerciseBest>> GetBestSetsAsync(IEnumerable<long> exercisesIds, CancellationToken ct);
+        Task<IReadOnlyDictionary<LoadKey, ExerciseBest>> GetBestSetsAsync(IEnumerable<long> exercisesIds, CancellationToken ct);
 
         /// <summary>
         /// Retorna as sessões de treino que começaram entre as datas e horas especificadas, incluindo suas séries. 
@@ -70,5 +70,12 @@ namespace ProjetoAcademiaAPI.Application.Interfaces.Repositories
         /// não há séries no período.
         /// </returns>
         Task<IReadOnlyList<SessionSet>> ListBestSetsByPeriodAndExerciseAsync(DateTimeOffset start, DateTimeOffset end, long? exerciseId, CancellationToken ct);
+
+        /// <summary>
+        /// Para cada exercício, as séries da última sessão deste treino em que ele apareceu.
+        /// </summary>
+        /// <param name="workoutId">O identificador do treino.</param>
+        /// <param name="ct">O token usado para cancelar a operação assíncrona.</param>
+        Task<IReadOnlyList<SessionSet>> ListLastSetsByWorkoutAsync(long workoutId, CancellationToken ct);
     }
 }

@@ -21,5 +21,6 @@ namespace ProjetoAcademiaAPI.Application.Features.Workouts.Requests
     public sealed record WorkoutExerciseRequest(
         long ExerciseId,
         int? RestSeconds,
+        string? Observations,
         IReadOnlyList<PlannedSetRequest> PlannedSets);
 }

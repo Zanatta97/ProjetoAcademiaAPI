@@ -50,6 +50,17 @@ namespace ProjetoAcademiaAPI.Infra.Repositories
         }
 
         /// <summary>
+        /// Verifica se o treino existe para o usuário atual, ativo ou arquivado, sem carregá-lo.
+        /// </summary>
+        /// <param name="id">O ID do treino a ser verificado.</param>
+        /// <param name="ct">O Token usado para cancelar a operação assíncrona.</param>
+        /// <returns>Verdadeiro se o treino existir para o usuário atual; caso contrário, falso.</returns>
+        public async Task<bool> ExistsAsync(long id, CancellationToken ct)
+        {
+            return await _context.Set<Workout>().AnyAsync(w => w.Id == id, ct);
+        }
+
+        /// <summary>
         /// Retorna uma lista de treinos ativos (não arquivados) do banco de dados, ordenada por nome e desempatada pelo Id.
         /// </summary>
         /// <param name="ct">O Token usado para cancelar a operação assíncrona.</param>

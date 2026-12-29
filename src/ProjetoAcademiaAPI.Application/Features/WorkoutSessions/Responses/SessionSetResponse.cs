@@ -11,9 +11,12 @@ namespace ProjetoAcademiaAPI.Application.Features.WorkoutSessions.Responses
         long? PlannedSetId,
         int Order,
         SetType SetType,
-        decimal WeightKg,
+        decimal Weight,
+        WeightType WeightType,
+        decimal? WeightKg,
         int Reps,
         DateTimeOffset CompletedAt,
+        string? Observations,
         bool IsPersonalRecord
         );
 }
